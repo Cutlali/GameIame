@@ -2,6 +2,15 @@ extends CanvasLayer
 
 func _ready():
 	visible = get_tree().paused
+	# 暂停层是深色底，音量条自带的标签颜色在这里读不清，换成浅色。
+	var bars = get_node_or_null("ColorRect/VolumeBars")
+	if bars != null:
+		var light = Color(0.95, 0.92, 0.84, 1.0)
+		for path in ["VolumeLabel", "GridContainer/MasterLabel",
+				"GridContainer/MusicLabel", "GridContainer/SFXLabel"]:
+			var label = bars.get_node_or_null(path)
+			if label != null:
+				label.add_color_override("font_color", light)
 
 func pause():
 	get_tree().paused = true
@@ -36,8 +45,11 @@ func _on_QuitButton_pressed():
 		SceneTransitions.change_scene_to(GS.MainMenu)
 	
 func _process(delta):
-	# 新手引导期间不接受暂停，先把这一小段走完。
-	if GS.tutorial:
+	# 暂停菜单开着时，P / ESC 永远先负责把游戏放出来，
+	# 不管当前是不是还在新手引导里。
+	if visible and get_tree().paused:
+		if Input.is_action_just_pressed("pause_button"):
+			unpause()
 		return
 	# 指南打开时由书自己处理输入，避免 P 键把暂停菜单翻到书后面。
 	var guide = get_parent().get_node_or_null("GuideBook")

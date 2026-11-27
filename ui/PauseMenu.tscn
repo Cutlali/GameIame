@@ -54,9 +54,9 @@ text = "返回主菜单"
 anchor_top = 0.5
 anchor_bottom = 0.5
 margin_left = 38.0
-margin_top = -89.0
-margin_right = 367.0
-margin_bottom = 6.0
+margin_top = 23.0
+margin_right = 385.0
+margin_bottom = 185.0
 
 [node name="Label" type="Label" parent="ColorRect"]
 anchor_left = 0.5
@@ -66,6 +66,19 @@ margin_top = 24.0
 margin_right = 41.0
 margin_bottom = 50.0
 text = "已暂停"
+
+[node name="Hint" type="Label" parent="ColorRect"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -160.0
+margin_top = -140.0
+margin_right = 160.0
+margin_bottom = -116.0
+custom_colors/font_color = Color( 0.88, 0.84, 0.74, 0.72 )
+text = "P / ESC 继续游戏"
+align = 1
 
 [connection signal="pressed" from="ColorRect/ResumeButton" to="." method="_on_ResumeButton_pressed"]
 [connection signal="pressed" from="ColorRect/GuideButton" to="." method="_on_GuideButton_pressed"]

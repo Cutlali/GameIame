@@ -10,6 +10,7 @@ var _bestiary_button: Button
 var _bestiary_label: Label
 var _guide_button: Button
 var _guide_badge: Label
+var _pause_button: Button
 var _orb_button: Button
 var _orb_holder: Control
 var _power_button: Button
@@ -65,6 +66,14 @@ func _ready():
 	_guide_badge.add_color_override("font_color", Color(1.0, 0.82, 0.34))
 	_guide_badge.visible = false
 	add_child(_guide_badge)
+
+	# 手记下面一行：常驻暂停按钮。网页端键盘焦点不一定在画布上，
+	# 给一个随时能点的入口；新手引导阶段也能直接暂停。
+	_pause_button = _make_button(Vector2(16, 132), Vector2(64, 38))
+	_pause_button.text = "暂停"
+	_pause_button.hint_tooltip = "暂停（快捷键 P / ESC）"
+	_pause_button.connect("pressed", self, "_on_pause_pressed")
+	add_child(_pause_button)
 
 	# 右上角：图鉴图标。
 	_bestiary_button = _make_icon_button(Vector2(10, 12), Vector2(52, 52),
@@ -485,6 +494,15 @@ func _on_orb_pressed():
 		return
 	GS.add_card_to_hand(GS.card_orb_water)
 	Toast.show_message("从水晶球取出 1 点水。")
+
+
+func _on_pause_pressed():
+	var game = owner
+	if game == null or get_tree().paused:
+		return
+	var menu = game.get_node_or_null("PauseMenu")
+	if menu != null:
+		menu.pause()
 
 
 func _on_guide_pressed():

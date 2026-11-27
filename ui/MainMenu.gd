@@ -4,14 +4,22 @@ extends Control
 # "开始游戏"此时视为推倒重来，先弹确认再清档。
 
 var _confirm: Control = null
+var _exiting = false
 
 
 func _ready():
 	Music.set_mode("menu")
 	$Content/Panel/Margin/VBox/StartButton.grab_focus()
-	if OS.has_feature("HTML5"):
-		$Content/Panel/Margin/VBox/QuitButton.hide()
+	# 网页版保留退出入口：浏览器不允许网页直接关自己，
+	# 点下去会弹一层"感谢游玩"提示，让玩家自己关标签页。
 	_refresh_save_ui()
+
+
+func _unhandled_input(event):
+	if _exiting:
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.scancode == KEY_ESCAPE:
+		_request_exit()
 
 
 func _refresh_save_ui():
@@ -41,9 +49,30 @@ func _on_ContinueButton_pressed():
 
 
 func _on_QuitButton_pressed():
+	_request_exit()
+
+
+func _request_exit():
 	# 退出进程前的最后一道兜底快照（关窗/杀进程够不到，这里能救多少算多少）。
+	if _exiting:
+		return
+	_exiting = true
 	SaveGame.save_now()
-	get_tree().quit()
+	if OS.has_feature("HTML5"):
+		var js = Engine.get_singleton("JavaScript")
+		if js != null:
+			js.eval("""
+				(function(){
+					if (document.getElementById('farewell')) { return; }
+					var d = document.createElement('div');
+					d.id = 'farewell';
+					d.innerHTML = '<div class="fw-box"><div class="fw-title">感谢游玩</div><div class="fw-line">进度已保存在本机浏览器。<br>现在可以安全关闭这个标签页了。</div><button class="fw-btn" onclick="location.reload()">重新开始</button></div>';
+					document.body.appendChild(d);
+				})();
+			""")
+		get_tree().paused = true
+	else:
+		get_tree().quit()
 
 
 # ---- 清档确认 ----
