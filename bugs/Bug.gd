@@ -48,6 +48,9 @@ func _ready():
 
 	# 每种虫子用不同的外形和颜色区分。
 	# v1.8：试玩反馈虫子偏小，整体放大约 1.24 倍（巨虫画布本来就满，稍增即可）。
+	# v1.9.1：蚜虫美术按 2 倍像素重画并加深色描边，节点缩放单独收一点，
+	# 让它终于看得清，又不至于比甲虫还压场。
+	var aphid_art = false
 	if is_flyer:
 		base_modulate = Color(0.76, 0.88, 0.98)
 		$Sprite.texture = load("res://bugs/bug_aphid.png")
@@ -78,10 +81,14 @@ func _ready():
 	elif health >= 3:
 		base_modulate = Color(0.86, 0.80, 0.62)
 		$Sprite.texture = load("res://bugs/bug_aphid.png")
+		aphid_art = true
 	else:
 		base_modulate = Color(0.76, 0.90, 0.68)
 		$Sprite.texture = load("res://bugs/bug_aphid.png")
-	if not is_flyer:
+		aphid_art = true
+	if aphid_art:
+		scale = Vector2(1.12, 1.12)
+	elif not is_flyer:
 		scale = Vector2(1.24, 1.24)
 	modulate = base_modulate
 	update()

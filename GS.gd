@@ -492,10 +492,10 @@ var card_add1_cheap : Card = Card.new(
 
 var card_sacrifice : Card = Card.new(
 	"献祭",
-	"牺牲一株植物，并对所有敌人造成 $DQ 点伤害",
+	"牺牲一株植物，对所有敌人造成 $DQ 点伤害，魔瓶失去 1 点血",
 	4,
 	Action.SACRIF
-).with_quantity(4).with_drain(0).with_mult(-1).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/sacrifice.svg"))
+).with_quantity(5).with_drain(0).with_mult(-1).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/sacrifice.svg"))
 
 # 虫群变大之后，全场伤害越来越难收掉高血量的那一只，
 # 所以补两张专注单体的硬伤害牌：一张中阶稳定出力，一张稀有阶一击定音。
@@ -524,7 +524,7 @@ var card_win_plant : Card = Card.new(
 
 # 终局种子：图鉴集齐后由魔瓶送出，成熟时进入结局。
 var card_final_seed : Card = Card.new(
-	"最后的种子",
+	"奇迹之种",
 	"从魔瓶最深处浮出的一颗种子。它不属于任何一季，却把四季都收在里面。",
 	1,
 	Action.PLANT
@@ -597,7 +597,7 @@ var card_swarm : Card = Card.new(
 	"对所有敌人造成 $DQ 点伤害",
 	3,
 	Action.ATTACK_ALL
-).with_quantity(2).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/vampire_blast.svg"))
+).with_quantity(3).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/vampire_blast.svg"))
 
 # 修补卡与瓶塞都已在 v1.8 删除：魔瓶 3 滴血不可逆、无缓兵之计。
 # HEAL_BOTTLE 枚举保留占位，避免后面的动作序号漂移。
@@ -793,6 +793,8 @@ var Ending = preload("res://Ending.tscn")
 
 # 结局只播一次；重开新局时在 reset_all_state() 里清掉。
 var ending_started = false
+# 结局是否已经播过（跨存档保留）：看过之后不再重新发放奇迹之种。
+var ending_seen = false
 var HandCard = preload("res://cards/HandCard.tscn")
 var CardBase = preload("res://cards/CardBase.tscn")
 
@@ -1325,7 +1327,7 @@ func dev_collect_all():
 	var ids = GameData.all_entry_ids()
 	for id in ids:
 		Encyclopedia.discover(id)
-	Toast.show_message("调试：图鉴已集齐（%d 条）。下一次发牌会送出最后的种子。" % ids.size())
+	Toast.show_message("调试：图鉴已集齐（%d 条）。下一次发牌会送出奇迹之种。" % ids.size())
 	
 func shuffle_cards():
 	discard_pile.shuffle()
@@ -1382,7 +1384,7 @@ func has_final_seed_or_plant():
 
 
 func maybe_grant_final_seed(announce = true):
-	if ending_started:
+	if ending_started or ending_seen:
 		return false
 	if not Encyclopedia.all_species_represented():
 		return false
@@ -1411,6 +1413,13 @@ func start_ending():
 	if ending_started:
 		return
 	ending_started = true
+	ending_seen = true
+	# 奇迹之种已经在结局里"用掉"了：从农场和存档里一并清掉，
+	# 续玩时不会再看到它，也不会因为它重新触发结局。
+	for p in get_tree().get_nodes_in_group("Plant"):
+		if is_instance_valid(p) and p.get("is_final_plant"):
+			p.consumed = true
+			p.queue_free()
 	if has_node("/root/BottleManager"):
 		# force_close 会把当前池退回蓄能，结局里不能再弹出选牌，直接清空。
 		BottleManager.force_close()
@@ -1620,6 +1629,7 @@ var auto_water = false
 	
 func reset_all_state():
 	ending_started = false
+	ending_seen = false
 	tutorial = true # SHould this get reset?
 	tutorial_allow_guide = false
 	tutorial_allow_end_turn = false

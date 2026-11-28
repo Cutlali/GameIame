@@ -14,8 +14,8 @@ dest_files=[ "res://.import/break_2.jpg-008a48980197924904a135055cca917b.stex" ]
 
 [params]
 
-compress/mode=0
-compress/lossy_quality=0.7
+compress/mode=1
+compress/lossy_quality=0.8
 compress/hdr_mode=0
 compress/bptc_ldr=0
 compress/normal_map=0

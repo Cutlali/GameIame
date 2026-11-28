@@ -50,8 +50,8 @@ func _check_cards():
 			failures.append("new card missing: " + id)
 
 	var swarm = gs.card_by_id("swarm")
-	if swarm.cost != 3 or swarm.quantity != 2:
-		failures.append("swarm should be 3 cost / 2 damage")
+	if swarm.cost != 3 or swarm.quantity != 3:
+		failures.append("swarm should be 3 cost / 3 damage")
 	if game_data.BASIC_POOL[0].get("min_year", 1) != 1:
 		failures.append("default min_year should be 1")
 
@@ -259,17 +259,17 @@ func _check_tools():
 	if bug.attack_queue.size() != 1 or int(bug.attack_queue[0]) != 2:
 		failures.append("plant reflect should queue 2 damage")
 
-	# 蜂群：对所有敌人造成 2 点伤害。
+	# 蜂群：对所有敌人造成 3 点伤害。
 	var bug2 = load("res://bugs/Bug.tscn").instance()
 	game.get_node("TileMap").add_child(bug2)
 	bug2.health = 5
 	bug2.position = Vector2(128, 128)
 	gs.cursor.attack_all(gs.card_by_id("swarm"))
 	# bug 身上已有一次反伤记录，所以这里看最后一次伤害即可。
-	if bug.attack_queue.size() != 2 or int(bug.attack_queue[1]) != 2:
-		failures.append("swarm should hit every enemy for 2")
-	if bug2.attack_queue.size() != 1 or int(bug2.attack_queue[0]) != 2:
-		failures.append("swarm should hit every enemy for 2")
+	if bug.attack_queue.size() != 2 or int(bug.attack_queue[1]) != 3:
+		failures.append("swarm should hit every enemy for 3")
+	if bug2.attack_queue.size() != 1 or int(bug2.attack_queue[0]) != 3:
+		failures.append("swarm should hit every enemy for 3")
 
 	# v1.8：修补渠道整体下线——瓶血只减不增。
 	if bottle.has_method("heal"):

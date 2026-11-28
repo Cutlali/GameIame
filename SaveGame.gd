@@ -38,6 +38,8 @@ var max_year_reached = 1
 # 历史到过的绝对季门 =(年份-1)*4+季节序号；决定种子进池，瓶碎不缩回。
 var max_gate_reached = 0
 var hard_mode = false
+# 结局是否已经看过：续玩时不再把奇迹之种重新塞回手牌。
+var ending_seen = false
 var guide_flags = {}
 var discovered_ids = []
 var milestone_index = 0
@@ -94,6 +96,7 @@ func load_save():
 	# 旧档没有这个字段：按已到的年份推一个保守的季门（该年年初）。
 	max_gate_reached = int(data.get("max_gate_reached", (max_year_reached - 1) * 4))
 	hard_mode = bool(data.get("hard_mode", false))
+	ending_seen = bool(data.get("ending_seen", false))
 
 	guide_flags = {}
 	for key in GUIDE_FLAGS:
@@ -143,6 +146,7 @@ func save_now():
 		return
 	# 从各单例的实时状态采集回本节点，再整体落盘
 	hard_mode = Flags.hard_mode
+	ending_seen = GS.ending_seen
 	for key in GUIDE_FLAGS:
 		guide_flags[key] = bool(Flags.get(key))
 	discovered_ids = Encyclopedia.discovered.keys()
@@ -165,6 +169,7 @@ func save_now():
 		"max_year_reached": max_year_reached,
 		"max_gate_reached": max_gate_reached,
 		"hard_mode": hard_mode,
+		"ending_seen": ending_seen,
 		"guide": guide_flags,
 		"encyclopedia": {"discovered": discovered_ids, "milestone_index": milestone_index},
 		"meta": meta,
@@ -320,6 +325,11 @@ func apply_meta():
 	applied = true
 	pending_run_restore = true
 
+	# 结局只看一次：继续游玩时把"正在结局"的闸门放下来，
+	# 否则发牌与回合循环会一直以为还在剧情里而停摆。
+	GS.ending_started = false
+	GS.ending_seen = ending_seen
+
 	Flags.hard_mode = hard_mode
 	Flags.skip_tutorial = tutorial_done
 	for key in GUIDE_FLAGS:
@@ -416,6 +426,11 @@ func apply_run():
 		_pending_hand_ids.append(String(id))
 	_pending_hand_frames = 0
 
+	# 从存档回来时把回合状态放回可操作档，否则浇水/结束回合都会没反应。
+	# 教程没走完时交给教程自己接管。
+	if not GS.tutorial:
+		GS.turn_state = GS.TurnState.PLAYING_CARDS
+
 	save_now()
 
 
@@ -428,6 +443,7 @@ func start_new():
 	max_year_reached = 1
 	max_gate_reached = 0
 	hard_mode = Flags.hard_mode
+	ending_seen = false
 	guide_flags = {}
 	discovered_ids = []
 	milestone_index = 0

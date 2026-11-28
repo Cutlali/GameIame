@@ -281,6 +281,8 @@ func sacrif(card):
 	if card.mult == -1:
 		for enemy in get_tree().get_nodes_in_group("Enemy"):
 			enemy.take_damage(dmg)
+		# 献祭的代价不只是那株植物：魔力从瓶身里被抽走，魔瓶掉 1 点血。
+		BottleManager.damage(1)
 		return
 	
 	var enemy = GS.get_lowest_health_enemy()

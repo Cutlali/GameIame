@@ -28,6 +28,7 @@ var _panel = null
 var _bug_spawn_retries = 0
 var _type_accum = 0.0
 var _typing = false
+var _water_guard_frames = 0
 
 
 func say(message):
@@ -126,6 +127,10 @@ func on_event(event_name):
 		"watered":
 			if stage == Stage.WATER:
 				_start_orb()
+			elif stage == Stage.ORB:
+				# 储水课里玩家把水浇到了植物上：补一张水牌，
+				# 否则手里再没有能拖进水晶球的牌，这一课就卡死了。
+				call_deferred("_refill_orb_lesson")
 		"stored_orb":
 			if stage == Stage.ORB:
 				_start_end_turn()
@@ -173,7 +178,16 @@ func _ensure_orb_water():
 	if stage != Stage.ORB:
 		return
 	if not _hand_has_orbable_water():
-		GS.add_card_to_hand(GS.card_buy_1x1_water)
+		GS.add_card_to_hand(GS.card_free_1x1_water)
+
+
+# 储水课被玩家拿去浇地之后的补救：再发一滴 0 费水，并把话说清楚。
+func _refill_orb_lesson():
+	if stage != Stage.ORB:
+		return
+	if not _hand_has_orbable_water():
+		GS.add_card_to_hand(GS.card_free_1x1_water)
+	say("这滴水先浇给苗了。\n再拿一滴，拖到左下角的水晶球里存起来。")
 
 
 func _hand_has_orbable_water():
@@ -351,4 +365,14 @@ func _process(delta):
 	if not GS.tutorial:
 		GS.tutorial_mouse = false
 		return
+	# 浇水课/储水课的兜底：手里一旦没有可拖的水牌就补一张。
+	# 覆盖"水浇满了没触发 watered""连续拖错"等所有会让教学断粮的情况。
+	if stage == Stage.WATER or stage == Stage.ORB:
+		if _hand_has_orbable_water():
+			_water_guard_frames = 0
+		else:
+			_water_guard_frames += 1
+			if _water_guard_frames >= 2:
+				_water_guard_frames = 0
+				GS.add_card_to_hand(GS.card_free_1x1_water)
 	GS.tutorial_mouse = contains_mouse(self) or contains_mouse(_next_button)

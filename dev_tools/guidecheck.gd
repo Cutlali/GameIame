@@ -59,14 +59,15 @@ func _idle(_delta):
 			if c is Button:
 				buttons += 1
 		_check(buttons == guide.CHAPTERS.size(), "chapter buttons %d" % buttons)
-		_check(guide.CHAPTERS.size() == 12, "notebook should have 12 pages")
+		_check(guide.CHAPTERS.size() == 13, "notebook should have 13 pages")
 		# 目录始终列全所有页，未解锁的章节只会被雾气盖住。
-		_check(_visible_buttons(toc) == 12, "all 12 pages listed, got %d"
+		_check(_visible_buttons(toc) == 13, "all 13 pages listed, got %d"
 			% _visible_buttons(toc))
 		_check(not guide._is_unlocked(4), "season locked at start")
 		_check(not guide._is_unlocked(9), "shatter page locked at start")
 		_check(not guide._is_unlocked(10), "milestone page locked at start")
 		_check(not guide._is_unlocked(11), "final page locked at start")
+		_check(not guide._is_unlocked(12), "creator page locked at start")
 		_check(guide._toc_buttons[4].hint_tooltip != "", "locked page gets fog tooltip")
 
 		var body = guide.get_node("Root/Book/Margin/VBox/Body/Scroll/Content/ChapterBody")
@@ -90,7 +91,7 @@ func _idle(_delta):
 		flags.guide_season_changed = true
 		guide._refresh_toc()
 		_check(guide._is_unlocked(4), "season page unlocked")
-		_check(_visible_buttons(toc) == 12, "toc keeps every page, got %d"
+		_check(_visible_buttons(toc) == 13, "toc keeps every page, got %d"
 			% _visible_buttons(toc))
 		guide.select_chapter(4)
 		_check(body.visible, "season body visible after unlock")
@@ -125,8 +126,9 @@ func _idle(_delta):
 		flags.guide_milestone_seen = true
 		guide._refresh_toc()
 		_check(not guide._is_unlocked(11), "final page still foged below seven species")
+		_check(not guide._is_unlocked(12), "creator page still foged below seven species")
 		guide.select_chapter(11)
-		_check(title.text == "11  最后一页 · 瓶子里的世界", "final chapter title")
+		_check(title.text == "11  最后一页 · 上一位拥有者", "final chapter title")
 		_check(not body.visible, "final body hidden before seven species")
 		_check(guide._fog.visible, "final page fog visible")
 		_check(guide._fog_hint.text.find("七种") >= 0, "fog hint mentions seven species")
@@ -157,17 +159,21 @@ func _idle(_delta):
 		guide._hide_fog()
 		_check(not guide._peek_label.visible, "peek line gone once page is open")
 
-		# 集齐所有植物：阶段三（创造者留言）接在同一个后页上。
+		# 集齐所有植物：夹层里的创造者留言单独成页（12），上一页保持上一位拥有者的内容。
 		var full = {}
 		for sid in gd.SPECIES_ORDER:
 			full[sid] = true
 		enc.discovered = full
 		guide._refresh_toc()
+		_check(guide._is_unlocked(12), "creator page unlocks at full species")
 		guide.select_chapter(11)
-		_check(body.visible, "stage 3 visible at full species")
+		_check(body.text.find("下一个得到瓶子的人") >= 0, "previous-owner page keeps its text")
+		_check(body.text.find("我是魔瓶的创造者") < 0, "creator text no longer glued to page 11")
+		guide.select_chapter(12)
+		_check(body.visible, "creator page visible at full species")
+		_check(title.text == "12  夹层 · 创造者", "creator chapter title")
 		_check(body.text.find("我是魔瓶的创造者") >= 0, "creator text")
 		_check(body.text.find("奇迹的种子") >= 0, "creator seed hint")
-		_check(body.text.find("下一个得到瓶子的人") >= 0, "stage 2 kept below stage 3")
 		enc.discovered = old_entries
 
 		# 首次瓶碎：手记多出一页“碎裂之后”。

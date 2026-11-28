@@ -48,7 +48,7 @@ func _idle(_delta):
 	var card = gs.card_final_seed
 	_check(card != null, "final seed card exists")
 	if card != null:
-		_check(card.title == "最后的种子", "card title")
+		_check(card.title == "奇迹之种", "card title")
 		_check(card.action == gs.Action.PLANT, "card plants")
 		_check(card.species_id == "final_seed", "card species")
 		_check(card.cost == 1, "card cost 1")

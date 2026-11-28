@@ -14,8 +14,8 @@ dest_files=[ "res://.import/panel_6.jpg-6d378af772f38bc37de3944865d8967f.stex" ]
 
 [params]
 
-compress/mode=0
-compress/lossy_quality=0.7
+compress/mode=1
+compress/lossy_quality=0.8
 compress/hdr_mode=0
 compress/bptc_ldr=0
 compress/normal_map=0

@@ -208,6 +208,14 @@ func try_play_self():
 #		or associated_card.action == GS.Action.WATER \
 #		or associated_card.action == GS.Action.ATTACK \
 #		or associated_card.action == GS.Action.DEFEND:
+	# 奇迹之种蕴含四季的力量：催熟/速成对它无效，牌留在手里，只给一句提示。
+	if associated_card.action == GS.Action.HASTEN or associated_card.action == GS.Action.MATURE:
+		var final_target = GS.get_plant_at_map_lcoord(GS.cursor.position)
+		if final_target != null and final_target.is_final_plant:
+			Toast.show_message("这颗种子蕴含强大的力量，似乎无法被催熟。")
+			state = STATE_HOVER
+			return
+
 	if GS.cursor.may_play_card():
 		play_self()
 		return

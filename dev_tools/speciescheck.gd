@@ -141,6 +141,9 @@ func _check_cards():
 		_fail("blood blade cost %d != 3" % gs.card_sacrif2_2enem.cost)
 	if gs.card_sacrifice.cost != 4:
 		_fail("sacrifice cost %d != 4" % gs.card_sacrifice.cost)
+	# v1.9.1：献祭全场伤害提到 5，代价是魔瓶再掉 1 点血（在 Cursor.sacrif 里扣）。
+	if gs.card_sacrifice.quantity != 5:
+		_fail("sacrifice quantity %d != 5" % gs.card_sacrifice.quantity)
 
 	# 单体攻击第二轮整体加强，数值要钉住。
 	var atk = [
@@ -151,9 +154,9 @@ func _check_cards():
 	for a in atk:
 		if gs.get(a[0]).quantity != a[1]:
 			_fail("%s quantity %d != %d" % [a[0], gs.get(a[0]).quantity, a[1]])
-	# 蜂群仍然只是全场 2 点：它负责清杂兵，单体硬伤害仍要留给大虫子。
-	if gs.card_swarm.quantity != 2:
-		_fail("swarm quantity %d != 2" % gs.card_swarm.quantity)
+	# 蜂群仍是清杂兵的全场伤害，v1.9.1 从 2 提到 3；单体硬伤害仍留给大虫子。
+	if gs.card_swarm.quantity != 3:
+		_fail("swarm quantity %d != 3" % gs.card_swarm.quantity)
 
 
 func _seed_card_id_for(sid):
