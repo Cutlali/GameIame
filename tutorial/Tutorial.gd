@@ -200,6 +200,11 @@ func _hand_has_orbable_water():
 	return false
 
 
+# 储水课判定：这一阶段只允许把水牌拖进水晶球。
+func is_orb_lesson():
+	return stage == Stage.ORB
+
+
 func _start_end_turn():
 	stage = Stage.END_TURN
 	GS.tutorial_allowed_action = ""

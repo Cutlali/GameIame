@@ -517,7 +517,7 @@ var card_queen_sting : Card = Card.new(
 
 var card_win_plant : Card = Card.new(
 	"月见草种子",
-	"种下一株月见草。月见草是冬季作物，也是魔瓶中最稀有的种子。",
+	"种下一株月见草。月见草是冬季作物，种子出自魔瓶的稀有池。",
 	3,
 	Action.PLANT
 ).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/mystical_seeds.svg")).with_species("moonflower")
@@ -834,6 +834,15 @@ func tutorial_card_allowed(card):
 		"attack":
 			return card.action == Action.ATTACK
 	return false
+
+
+# 储水课（水晶球阶段）只认一个动作：把水牌拖进水晶球。
+# 浇地、出别的牌、从球里取水都由这里判定后挡下。
+func tutorial_orb_storage_only():
+	if not tutorial:
+		return false
+	var t = TutorialSteps.tutorial
+	return t != null and is_instance_valid(t) and t.is_orb_lesson()
 
 var current_picked_up_card = null
 var cursor: Cursor = null

@@ -481,6 +481,10 @@ func _on_power_pressed():
 
 
 func _on_orb_pressed():
+	# 储水课只能往球里存水，不能提前把水取出来。
+	if GS.tutorial_orb_storage_only():
+		Toast.show_message("这一课只要把水存进水晶球。")
+		return
 	if GS.turn_state != GS.TurnState.PLAYING_CARDS:
 		Toast.show_message("等回到你的回合再取水。")
 		return

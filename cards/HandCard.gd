@@ -193,6 +193,13 @@ func try_play_self():
 		state = STATE_HOVER
 		return
 
+	# 储水课只教“把水存进水晶球”：浇到植物上的水会被挡下，牌留在手里。
+	if GS.tutorial_orb_storage_only() \
+			and not (associated_card.action == GS.Action.WATER and GS.is_over_orb()):
+		Toast.show_message("这一课只要把水存进左下角的水晶球。")
+		state = STATE_HOVER
+		return
+
 	# 水牌可以直接拖到右上角的水晶球上，把水量存起来。
 	if associated_card.action == GS.Action.WATER and GS.is_over_orb():
 		if GS.play_water_into_orb(associated_card):

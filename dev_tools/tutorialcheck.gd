@@ -156,6 +156,31 @@ func _idle(_delta):
 				"orb center on screen")
 			_check(gs.hud._orb_button.visible, "orb clickable during lesson")
 		# 模拟储水牌在事件后才离手：先加一张，存完立刻移走。
+		# 储水课只允许“把水存进水晶球”：同一张水牌拖到植物上要被挡下。
+		_check(gs.tutorial_orb_storage_only(), "orb lesson flagged as storage-only")
+		var water_node = null
+		for c in gs.hand.get_children():
+			if c.associated_card != null and c.associated_card.action == gs.Action.WATER \
+					and not c.associated_card.from_orb:
+				water_node = c
+				break
+		_check(water_node != null, "orb lesson has a water card node")
+		if water_node != null:
+			var plants = get_nodes_in_group("Plant")
+			var plant_water = plants[0].water if not plants.empty() else -1
+			water_node.try_play_self()
+			_check(is_instance_valid(water_node) and water_node.get_parent() == gs.hand,
+				"watering plant blocked during orb lesson")
+			_check(water_node.state == 1, "blocked water card stays hovered")
+			if not plants.empty():
+				_check(plants[0].water == plant_water, "plant water unchanged when blocked")
+		# 储水课也不能从球里取水：点击水晶球不额外进牌。
+		var before_orb = gs.orb_water
+		var before_hand_n = gs._hand_count()
+		gs.store_orb_water(2)
+		gs.hud._on_orb_pressed()
+		_check(gs.orb_water == before_orb + 2, "orb water untouched by click")
+		_check(gs._hand_count() == before_hand_n, "orb click adds no card during lesson")
 		gs.add_card_to_hand(gs.card_buy_1x1_water)
 		var stored = gs.play_water_into_orb(gs.card_buy_1x1_water)
 		_check(stored, "orb store accepted")
