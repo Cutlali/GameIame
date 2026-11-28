@@ -786,6 +786,29 @@ func make_seed_card():
 	return card_by_id(String(entries[0]["id"]))
 
 
+# 每轮发牌的攻击保证：从基础池已解锁的攻击牌里按权重抽一张。
+# 献祭不在基础池里，不会被这里发出去——那张要扣魔瓶血，不能当日常保底。
+func make_attack_card():
+	var entries = []
+	var total = 0
+	for e in GameData.BASIC_POOL:
+		if not GameData._entry_available(e):
+			continue
+		var c = card_by_id(String(e["id"]))
+		if c != null and c.cat == CAT_ATK:
+			entries.append(e)
+			total += int(e["weight"])
+	if entries.empty():
+		return card_small_attack
+
+	var r = randi() % total
+	for e in entries:
+		r -= int(e["weight"])
+		if r < 0:
+			return card_by_id(String(e["id"]))
+	return card_by_id(String(entries[0]["id"]))
+
+
 var Game = preload("res://Game.tscn")
 var MainMenu = preload("res://MainMenu.tscn")
 var Intro = preload("res://Intro.tscn")
@@ -1362,7 +1385,8 @@ func draw_card_to_hand():
 	add_card_to_hand(c)
 	
 
-# 手牌规则（第四轮试玩定稿）：每轮固定抽 3 张、其中 1 张必是水；
+# 手牌规则（第四轮试玩定稿）：每轮固定抽 3 张——1 张必是水、1 张必是种子，
+# 场上有虫时另 1 张必是攻击牌（无虫时该格回到基础池随机）；
 # 保留制下回合结束最多留 5 张，成长（里程碑/棱彩卡组）最多加到 6 张封顶。
 var card_draw_count = 3
 
@@ -1485,23 +1509,36 @@ func _deal_cards():
 		return
 	mature_rewards_this_round = 0
 
-	# 每轮固定抽 3 张：第 1 张必是水牌，最后 1 张必是已解锁种子，
-	# 中间那张照常随机（随机到种子就赚一张）。
-	# 种子是主循环资源，纯概率会出现连续几轮全是水和道具、田里空转的情况。
+	# 每轮固定抽 3 张：第 1 张必是水，第 2 张必是攻击道具（场上有虫时），
+	# 最后 1 张必是已解锁种子。
+	# 种子是主循环资源，纯概率会出现连续几轮全是水和道具、田里空转的情况；
+	# 攻击同理——夏天抽不到攻击就只能看着作物被咬死，一瓶血三条命，掉得比补得快。
 	var w = make_water_card()
 	if w != null:
 		add_card_to_hand(w)
 
-	var random_draws = max(0, max(1, card_draw_count) - 2)
-	for i in range(random_draws):
+	var had_attack = false
+	if get_tree().get_nodes_in_group("Enemy").size() > 0:
+		var a = make_attack_card()
+		if a != null:
+			add_card_to_hand(a)
+			had_attack = true
+	if not had_attack:
+		# 场上没虫时这一格回到随机，避免和平回合攒一手的攻击牌占手牌上限。
 		var c = draw_card()
-		if c == null:
-			break
-		add_card_to_hand(c)
+		if c != null:
+			add_card_to_hand(c)
 
 	var s = make_seed_card()
 	if s != null:
 		add_card_to_hand(s)
+
+	# card_draw_count 超出 3 的部分仍然纯随机。
+	for i in range(max(0, max(1, card_draw_count) - 3)):
+		var extra = draw_card()
+		if extra == null:
+			break
+		add_card_to_hand(extra)
 
 	# 敌方回合（反伤/护甲）杀掉的虫子，奖励顺延到这一轮。
 	var carried = pending_mature_rewards
