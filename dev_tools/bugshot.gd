@@ -69,6 +69,6 @@ func _idle(_delta):
 		return
 	if stage == 1 and t >= 900:
 		stage = 2
-		_save("D:/Godot/bug_variety.png")
+		_save("D:/GameTool/Godot/bug_variety.png")
 		print("BUG SHOT DONE")
 		quit()

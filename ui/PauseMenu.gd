@@ -2,15 +2,6 @@ extends CanvasLayer
 
 func _ready():
 	visible = get_tree().paused
-	# 暂停层是深色底，音量条自带的标签颜色在这里读不清，换成浅色。
-	var bars = get_node_or_null("ColorRect/VolumeBars")
-	if bars != null:
-		var light = Color(0.95, 0.92, 0.84, 1.0)
-		for path in ["VolumeLabel", "GridContainer/MasterLabel",
-				"GridContainer/MusicLabel", "GridContainer/SFXLabel"]:
-			var label = bars.get_node_or_null(path)
-			if label != null:
-				label.add_color_override("font_color", light)
 
 func pause():
 	get_tree().paused = true

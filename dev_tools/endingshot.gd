@@ -28,22 +28,22 @@ func _idle(_delta):
 		stage = 1
 		return
 	if stage == 1 and t >= 700:
-		_save("D:/Godot/ending_1.png")
+		_save("D:/GameTool/Godot/ending_1.png")
 		ending.call("_advance")
 		stage = 2
 		return
 	if stage == 2 and t >= 1400:
-		_save("D:/Godot/ending_2.png")
+		_save("D:/GameTool/Godot/ending_2.png")
 		ending.call("_advance")
 		stage = 3
 		return
 	if stage == 3 and t >= 2100:
-		_save("D:/Godot/ending_3.png")
+		_save("D:/GameTool/Godot/ending_3.png")
 		ending.call("_advance")
 		stage = 4
 		return
 	if stage == 4 and t >= 3300:
-		_save("D:/Godot/ending_4.png")
+		_save("D:/GameTool/Godot/ending_4.png")
 		print("ENDING SHOT DONE")
 		ending.queue_free()
 		quit()

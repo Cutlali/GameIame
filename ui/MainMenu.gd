@@ -6,6 +6,8 @@ extends Control
 var _confirm: Control = null
 var _exiting = false
 
+const PANEL_HEIGHT = 536.0
+
 
 func _ready():
 	Music.set_mode("menu")
@@ -13,6 +15,31 @@ func _ready():
 	# 网页版保留退出入口：浏览器不允许网页直接关自己，
 	# 点下去会弹一层"感谢游玩"提示，让玩家自己关标签页。
 	_refresh_save_ui()
+	_fade_in_panel()
+	_layout_panel()
+
+
+func _process(_delta):
+	_layout_panel()
+
+
+# 浏览器全屏下把面板垂直居中；矮窗口保留一点上边距，避免顶到副标题。
+func _layout_panel():
+	var panel = $Content/Panel
+	var top = max(80.0, (rect_size.y - PANEL_HEIGHT) * 0.5)
+	if panel.margin_top != top:
+		panel.margin_top = top
+		panel.margin_bottom = top + PANEL_HEIGHT
+
+
+func _fade_in_panel():
+	var panel = $Content/Panel
+	panel.modulate = Color(1, 1, 1, 0)
+	var tw = Tween.new()
+	add_child(tw)
+	tw.interpolate_property(panel, "modulate", Color(1, 1, 1, 0), Color(1, 1, 1, 1),
+			0.6, Tween.TRANS_SINE, Tween.EASE_OUT, 0.05)
+	tw.start()
 
 
 func _unhandled_input(event):

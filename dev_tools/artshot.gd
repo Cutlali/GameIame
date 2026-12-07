@@ -3,12 +3,12 @@ extends SceneTree
 # 开发工具：像素素材的场景内验收截图。
 # 用法：
 #   Godot --path <project> --user-dir rt_artshot --script res://dev_tools/artshot.gd
-# 输出：D:/Godot/artshot_farm1..5.png / artshot_bugs.png / artshot_power.png
+# 输出：D:/GameTool/Godot/artshot_farm1..5.png / artshot_bugs.png / artshot_power.png
 #      / artshot_hand.png / artshot_enc.png
 # 15 个物种分 5 张拍（每批 3 个，沿用已验收的三格坐标），
 # 虫类另拍一张 1:1 对照，魔瓶技能满能时再拍一张 HUD。
 
-const OUT_DIR = "D:/Godot/"
+const OUT_DIR = "D:/GameTool/Godot/"
 
 # 每批三格：场景路径、物种 id、坐标。
 # 坐标排成相邻的一行，配合 _frame_plants 的固定机位，

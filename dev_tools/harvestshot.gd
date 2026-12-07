@@ -33,6 +33,6 @@ func _idle(_delta):
 
 	var img = get_root().get_texture().get_data()
 	img.flip_y()
-	img.save_png("D:/Godot/newloop_harvest.png")
+	img.save_png("D:/GameTool/Godot/newloop_harvest.png")
 	print("saved newloop_harvest.png")
 	quit()

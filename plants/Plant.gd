@@ -363,6 +363,9 @@ func _update_variant_tint():
 
 
 func add_mutation_bonus(amount):
+	# 终局植物不参与变异，嫁接/高级嫁接对它不生效。
+	if is_final_plant:
+		return
 	mutation_bonus += amount
 	# 种下时已经判定过“没有变异”的植物，嫁接会给它一次新的机会。
 	# 这样嫁接才是真正的投资，而不是一张对已定型植物无效的牌。

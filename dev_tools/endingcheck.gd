@@ -51,7 +51,7 @@ func _idle(_delta):
 		_check(card.title == "奇迹之种", "card title")
 		_check(card.action == gs.Action.PLANT, "card plants")
 		_check(card.species_id == "final_seed", "card species")
-		_check(card.cost == 1, "card cost 1")
+		_check(card.cost == 5, "card cost 5")
 		_check(card.icon != null, "card icon")
 		_check(gs.card_by_id("final_seed") == card, "card registered")
 

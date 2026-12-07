@@ -25,6 +25,6 @@ func _idle(_delta):
 	if game != null and t >= 1800:
 		var img = get_root().get_texture().get_data()
 		img.flip_y()
-		img.save_png("D:/Godot/pause_guide.png")
+		img.save_png("D:/GameTool/Godot/pause_guide.png")
 		print("saved pause_guide.png")
 		quit()

@@ -29,7 +29,9 @@ enum Action {
 	HEAL_BOTTLE,
 	THORNS,
 
-	MATURE
+	MATURE,
+
+	WATER_ALL
 }
 
 enum Water {
@@ -59,10 +61,10 @@ const YEAR_ENERGY_BONUS = 2
 # 植物生命、水分、护盾的统一上限。
 const PLANT_WATER_MAX = 7
 
-var CardTexWater = preload("res://cards/card_water.svg")
-var CardTexDef = preload("res://cards/card_tank.svg")
-var CardTexAtk = preload("res://cards/card_attak.svg")
-var CardTexSeed = preload("res://cards/card_seeds.svg")
+var CardTexWater = preload("res://cards/card_water.png")
+var CardTexDef = preload("res://cards/card_tank.png")
+var CardTexAtk = preload("res://cards/card_attak.png")
+var CardTexSeed = preload("res://cards/card_seeds.png")
 
 var turn_state = TurnState.UNDEFINED
 var waiting_for_card_selection = false
@@ -199,19 +201,19 @@ var card_basic_plant : Card = Card.new(
 	"番茄种子",
 	"种下一株番茄。番茄是春季作物，生长快、生命值高。",
 	1,
-	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.svg")).with_species("tomato")
+	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.png")).with_species("tomato")
 	
 var card_medium_plant : Card = Card.new(
 	"向日葵种子",
 	"种下一株向日葵。向日葵是夏季作物，需要更多照料。",
 	1,
-	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/middling_seeds.svg")).with_species("sunflower")
+	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/middling_seeds.png")).with_species("sunflower")
 	
 var card_high_plant : Card = Card.new(
 	"南瓜种子",
 	"种下一株南瓜。南瓜是秋季作物，藤蔓生长旺盛。",
 	3,
-	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/quality_seeds.svg")).with_species("pumpkin")
+	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/quality_seeds.png")).with_species("pumpkin")
 
 # 第二年起的进阶种子，阶段④配专属像素图标。
 var card_cotton_seed : Card = Card.new(
@@ -239,77 +241,77 @@ var card_wheat_seed : Card = Card.new(
 	"小麦种子",
 	"种下一株小麦。麦苗挨过一冬，抽穗时穗子会把秆子压弯。",
 	1,
-	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.svg")).with_species("wheat")
+	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.png")).with_species("wheat")
 
 var card_mint_seed : Card = Card.new(
 	"薄荷种子",
 	"种下一株薄荷。根茎横着走，掐一截又能另起一丛。",
 	1,
-	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.svg")).with_species("mint")
+	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.png")).with_species("mint")
 
 var card_flax_seed : Card = Card.new(
 	"亚麻种子",
 	"种下一株亚麻。茎细如鞭，天蓝的花早上开、午后就落。",
 	2,
-	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.svg")).with_species("flax")
+	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.png")).with_species("flax")
 
 var card_soybean_seed : Card = Card.new(
 	"大豆种子",
 	"种下一株大豆。根瘤自己制氮，收完的地力反而更好。",
 	2,
-	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.svg")).with_species("soybean")
+	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.png")).with_species("soybean")
 
 var card_maize_seed : Card = Card.new(
 	"玉米种子",
 	"种下一株玉米。顶上一把雄穗，腰间接一穗苞叶裹着的果穗。",
 	3,
-	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.svg")).with_species("maize")
+	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.png")).with_species("maize")
 
 var card_potato_seed : Card = Card.new(
 	"马铃薯种子",
 	"种下一株马铃薯。能吃的是土里的块茎，秧子一枯就能挖。",
 	3,
-	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.svg")).with_species("potato")
+	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/basic_seeds.png")).with_species("potato")
 
 var card_sugarcane_seed : Card = Card.new(
 	"甘蔗种子",
 	"种下一株甘蔗。节间贮满糖汁，入冬正是砍下来榨的时节。",
 	3,
-	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/mystical_seeds.svg")).with_species("sugarcane")
+	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/mystical_seeds.png")).with_species("sugarcane")
 
 var card_saffron_seed : Card = Card.new(
 	"藏红花种子",
 	"种下一株藏红花。秋末开淡紫的花，金贵的是花里那三根红柱头。",
 	3,
-	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/mystical_seeds.svg")).with_species("saffron")
+	Action.PLANT).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/mystical_seeds.png")).with_species("saffron")
 	
 var card_free_1x1_water : Card = Card.new(
 	"水滴",
 	"为 1x1 的区域施加 1 点水分",
 	0,
 	Action.WATER
-).shape(Water.W1x1).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_drop.svg"))
+).shape(Water.W1x1).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_drop.png"))
 
 var card_buy_1x1_water : Card = Card.new(
 	"浸润",
 	"为 1x1 的区域施加 $DQ 点水分",
 	1,
 	Action.WATER
-).shape(Water.W1x1).with_quantity(2).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_drip.svg"))
+).shape(Water.W1x1).with_quantity(2).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_drip.png"))
 
 var card_small_attack : Card = Card.new(
 	"重击！",
 	"对单个敌人造成 $DQ 点伤害",
 	1,
 	Action.ATTACK
-).with_quantity(3).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/whack.svg"))
+).with_quantity(3).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/whack.png"))
 
 var card_small_defend : Card = Card.new(
 	"防护网",
 	"为单株植物施加 1 点免疫",
-	1,
+	0,
 	Action.DEFEND
-).with_quantity(1).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/netting_shield.svg"))
+).with_quantity(1).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/netting_shield.png"))
 
 # Low water cards
 
@@ -318,21 +320,21 @@ var card_drain1_dmg3 : Card = Card.new(
 	"从一株植物吸取 1 点水分，并对随机敌人造成 $DQ 点伤害",
 	0,
 	Action.DRAIN_WATER_DMG_RNG
-).with_quantity(4).with_drain(1).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_dagger.svg"))
+).with_quantity(4).with_drain(1).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_dagger.png"))
 
 var card_water2_1x1 : Card = Card.new(
 	"倾注",
 	"为 1x1 的区域施加 2 点水分",
 	1,
 	Action.WATER
-).shape(Water.W1x1).with_quantity(2).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/pour_one.svg"))
+).shape(Water.W1x1).with_quantity(2).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/pour_one.png"))
 
 var card_water1_2x2 : Card = Card.new(
 	"水壶",
 	"为 2x2 的区域施加 $DQ 点水分",
 	3,
 	Action.WATER
-).shape(Water.W2x2).with_quantity(2).with_orb_quantity(4).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_can.svg"))
+).shape(Water.W2x2).with_quantity(2).with_orb_quantity(4).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_can.png"))
 
 # Medium water cards
 
@@ -341,21 +343,21 @@ var card_water1_3x3 : Card = Card.new(
 	"为 3x3 的区域施加 $DQ 点水分",
 	5,
 	Action.WATER
-).shape(Water.W3x3).with_quantity(2).with_orb_quantity(8).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_barrel.svg"))
+).shape(Water.W3x3).with_quantity(2).with_orb_quantity(8).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_barrel.png"))
 
 var card_water2_2x2 : Card = Card.new(
 	"水管",
 	"为 1x2 的区域施加 $DQ 点水分",
 	2,
 	Action.WATER
-).shape(Water.W1x2).with_quantity(2).with_orb_quantity(3).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/hose.svg"))
+).shape(Water.W1x2).with_quantity(2).with_orb_quantity(3).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/hose.png"))
 
 var card_drain3_rng5 : Card = Card.new(
 	"水爆",
 	"从一株植物吸取 1 点水分，并对随机敌人造成 $DQ 点伤害",
 	1,
 	Action.DRAIN_WATER_DMG_RNG
-).with_drain(1).with_quantity(6).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_blast.svg"))
+).with_drain(1).with_quantity(6).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_blast.png"))
 
 # High water cards
 
@@ -364,21 +366,29 @@ var card_water5 : Card = Card.new(
 	"为单株植物施加 5 点水分",
 	3,
 	Action.WATER
-).shape(Water.W1x1).with_quantity(5).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/rainfall.svg"))
+).shape(Water.W1x1).with_quantity(5).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/rainfall.png"))
 
 var card_drain7_dmgall5 : Card = Card.new(
 	"海啸",
 	"从一株植物吸取 4 点水分，并对所有敌人造成 $DQ 点伤害",
 	4,
 	Action.DRAIN_WATER_DMG_ALL
-).with_quantity(6).with_drain(4).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/tsunami.svg"))
+).with_quantity(6).with_drain(4).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/tsunami.png"))
 
 var card_drain3_dmgall1 : Card = Card.new(
 	"溢流",
-	"从一株植物吸取 2 点水分，并对所有敌人造成 $DQ 点伤害",
+	"从一株植物吸取 3 点水分，并对所有敌人造成 $DQ 点伤害",
 	2,
 	Action.DRAIN_WATER_DMG_ALL
-).with_quantity(2).with_drain(2).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/overflow.svg"))
+).with_quantity(3).with_drain(3).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/overflow.png"))
+
+# 灌溉：高级池专属，一次给全场每株植物补水。
+var card_irrigation : Card = Card.new(
+	"灌溉",
+	"为所有植物浇一次水，每株 +$DQ 点水分",
+	5,
+	Action.WATER_ALL
+).with_quantity(2).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_can.png"))
 
 # Low tank cards
 
@@ -387,21 +397,21 @@ var card_3def_1 : Card = Card.new(
 	"为单株植物施加 3 点免疫",
 	1,
 	Action.DEFEND
-).with_quantity(3).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/tough_shield.svg"))
+).with_quantity(3).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/tough_shield.png"))
 
 var card_heal1_dmg1 : Card = Card.new(
 	"吸血獠牙",
 	"为一株植物恢复 1 点生命，并对最近的敌人造成 $DQ 点伤害",
 	1,
 	Action.HEAL_DMG_NEAR
-).with_quantity(2).with_drain(1).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/vampire_fang.svg")) # Drain is healing for this
+).with_quantity(2).with_drain(1).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/vampire_fang.png")) # Drain is healing for this
 
 var card_def2_dmg1 : Card = Card.new(
 	"尖刺盾",
 	"为一株植物施加 2 点免疫，并对最近的敌人造成 $DQ 点伤害",
 	1,
 	Action.DEF_DMG_NEAR
-).with_quantity(1).with_drain(2).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/spiked_shield.svg")) # Drain is healing for this # Drain is healing for this
+).with_quantity(1).with_drain(2).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/spiked_shield.png")) # Drain is healing for this # Drain is healing for this
 
 # Medium tank cards
 
@@ -410,14 +420,14 @@ var card_heal2_dmg2 : Card = Card.new(
 	"为一株植物恢复 3 点生命，并对最近的敌人造成 $DQ 点伤害",
 	3,
 	Action.HEAL_DMG_NEAR
-).with_quantity(2).with_drain(3).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/vampire_slash.svg")) # Drain is healing for this # Drain is healing for this
+).with_quantity(2).with_drain(3).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/vampire_slash.png")) # Drain is healing for this # Drain is healing for this
 
 var card_def3_dmg3 : Card = Card.new(
 	"荆棘",
 	"为一株植物施加 3 点免疫，并对最近的敌人造成 $DQ 点伤害",
 	3,
 	Action.DEF_DMG_NEAR
-).with_quantity(3).with_drain(3).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/thorns.svg")) # Drain is healing for this
+).with_quantity(3).with_drain(3).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/thorns.png")) # Drain is healing for this
 
 # Rare tank cards: TODO
 
@@ -426,14 +436,14 @@ var card_def2_all : Card = Card.new(
 	"为所有植物施加 2 点免疫",
 	3,
 	Action.DEF_ALL
-).with_quantity(2).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/magic_shield.svg")) # Drain is healing for this
+).with_quantity(2).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/magic_shield.png")) # Drain is healing for this
 
 var card_heal_attack_all : Card = Card.new(
 	"吸血爆",
 	"为所有植物恢复 2 点生命，并对所有敌人造成 $DQ 点伤害",
-	4,
+	3,
 	Action.HEAL_ALL_DMG
-).with_drain(2).with_quantity(1).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/vampire_blast.svg"))
+).with_drain(2).with_quantity(1).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/vampire_blast.png"))
 
 # Low attack-focus cards
 
@@ -442,44 +452,44 @@ var card_dmg2 : Card = Card.new(
 	"对单个敌人造成 $DQ 点伤害",
 	1,
 	Action.ATTACK
-).with_quantity(4).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/kapow.svg"))
+).with_quantity(4).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/kapow.png"))
 
 var card_add1_expensive: Card = Card.new(
 	"力量菌菇",
 	"为你的下一次攻击增加 1 点伤害",
 	1,
 	Action.ADD_DAMAGE
-).with_quantity(1).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/power_fungi.svg"))
+).with_quantity(1).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/power_fungi.png"))
 
 var card_sacrif1_1enem : Card = Card.new(
 	"血匕首",
 	"消耗 1 点植物生命，并对生命值最低的敌人造成 $DQ 点伤害",
-	1,
+	2,
 	Action.SACRIF
-).with_quantity(6).with_drain(1).with_mult(1).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/blood_dagger.svg"))
+).with_quantity(6).with_drain(1).with_mult(1).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/blood_dagger.png"))
 
 # Medium attack cards
 
 var card_add2 : Card = Card.new(
 	"技巧",
 	"为你的下一次攻击增加 2 点伤害",
-	2,
+	1,
 	Action.ADD_DAMAGE
-).with_quantity(2).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/technique.svg"))
+).with_quantity(2).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/technique.png"))
 
 var card_sacrif2_2enem : Card = Card.new(
 	"血刃",
 	"消耗 2 点植物生命，并对生命值最低的 2 个敌人造成 $DQ 点伤害",
 	3,
 	Action.SACRIF
-).with_quantity(6).with_drain(2).with_mult(2).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/blood_blade.svg"))
+).with_quantity(6).with_drain(2).with_mult(2).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/blood_blade.png"))
 
 var card_free_atk : Card = Card.new(
 	"嗖！",
 	"对一个敌人造成 $DQ 点伤害",
 	0,
 	Action.ATTACK
-).with_quantity(2).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/zing.svg"))
+).with_quantity(2).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/zing.png"))
 
 # Rare attack cards
 
@@ -488,14 +498,14 @@ var card_add1_cheap : Card = Card.new(
 	"为你的下一次攻击增加 1 点伤害",
 	0,
 	Action.ADD_DAMAGE
-).with_quantity(1).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/power_crystal.svg"))
+).with_quantity(1).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/power_crystal.png"))
 
 var card_sacrifice : Card = Card.new(
 	"献祭",
 	"牺牲一株植物，对所有敌人造成 $DQ 点伤害，魔瓶失去 1 点血",
 	4,
 	Action.SACRIF
-).with_quantity(5).with_drain(0).with_mult(-1).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/sacrifice.svg"))
+).with_quantity(5).with_drain(0).with_mult(-1).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/sacrifice.png"))
 
 # 虫群变大之后，全场伤害越来越难收掉高血量的那一只，
 # 所以补两张专注单体的硬伤害牌：一张中阶稳定出力，一张稀有阶一击定音。
@@ -504,38 +514,46 @@ var card_trapper : Card = Card.new(
 	"合拢夹住单个敌人，造成 $DQ 点伤害",
 	2,
 	Action.ATTACK
-).with_quantity(6).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/whack.svg"))
+).with_quantity(7).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/whack.png"))
 
 var card_queen_sting : Card = Card.new(
 	"蜂后之刺",
 	"盯住最厚的那层壳扎下去：对单个敌人造成 $DQ 点伤害",
 	4,
 	Action.ATTACK
-).with_quantity(14).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/blood_blade.svg"))
+).with_quantity(14).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/blood_blade.png"))
+
+# 高级嫁接：高级池专属，下一次收获必定变异。
+var card_advanced_graft : Card = Card.new(
+	"高级嫁接",
+	"让一株植物下一次收获必定变异（变异率 +$DQ%）。",
+	3,
+	Action.GRAFT
+).with_quantity(100).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/technique.png"))
 
 # GENERAL RARE CARDS
 
 var card_win_plant : Card = Card.new(
 	"月见草种子",
-	"种下一株月见草。月见草是冬季作物，种子出自魔瓶的稀有池。",
+	"种下一株月见草。月见草是冬季作物，种子出自魔瓶的高级池。",
 	3,
 	Action.PLANT
-).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/mystical_seeds.svg")).with_species("moonflower")
+).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/mystical_seeds.png")).with_species("moonflower")
 
 # 终局种子：图鉴集齐后由魔瓶送出，成熟时进入结局。
 var card_final_seed : Card = Card.new(
 	"奇迹之种",
 	"从魔瓶最深处浮出的一颗种子。它不属于任何一季，却把四季都收在里面。",
-	1,
+	5,
 	Action.PLANT
-).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/mystical_seeds.svg")).with_species("final_seed")
+).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/mystical_seeds.png")).with_species("final_seed")
 
 var card_energy : Card = Card.new(
 	"免费能量",
 	"获得 1 点能量",
 	0,
 	Action.PLUS_ENERGY
-).with_icon(preload("res://cards/icons/free_energy.svg"))
+).with_icon(preload("res://cards/icons/free_energy.png"))
 
 # 临时魔法：把瓶里的魔力当场倒进这一回合。能量本来就每回合清零，
 # 所以这三张牌打出即弃，不留在牌库里占位置。
@@ -544,21 +562,21 @@ var card_energy_dew : Card = Card.new(
 	"立刻获得 $DQ 点能量，用完即散。",
 	0,
 	Action.PLUS_ENERGY
-).with_quantity(1).with_icon(preload("res://cards/icons/free_energy.svg")).as_transient()
+).with_quantity(1).with_icon(preload("res://cards/icons/free_energy.png")).as_transient()
 
 var card_energy_spring : Card = Card.new(
 	"甘泉",
 	"立刻获得 $DQ 点能量，用完即散。",
 	0,
 	Action.PLUS_ENERGY
-).with_quantity(2).with_icon(preload("res://cards/icons/free_energy.svg")).as_transient()
+).with_quantity(2).with_icon(preload("res://cards/icons/free_energy.png")).as_transient()
 
 var card_energy_geyser : Card = Card.new(
 	"涌泉",
 	"立刻获得 $DQ 点能量，用完即散。",
 	0,
 	Action.PLUS_ENERGY
-).with_quantity(3).with_icon(preload("res://cards/icons/free_energy.svg")).as_transient()
+).with_quantity(3).with_icon(preload("res://cards/icons/free_energy.png")).as_transient()
 
 # GENERAL MED CARDS
 
@@ -567,7 +585,7 @@ var card_cards : Card = Card.new(
 	"抽 3 张牌",
 	1,
 	Action.DRAW_3
-).with_icon(preload("res://cards/icons/cool_drawing.svg"))
+).with_icon(preload("res://cards/icons/cool_drawing.png"))
 
 # 新循环：节奏、变异投资与控场
 var card_hasten : Card = Card.new(
@@ -575,21 +593,21 @@ var card_hasten : Card = Card.new(
 	"让一株植物立即生长 $DQ 帧",
 	1,
 	Action.HASTEN
-).with_quantity(2).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/power_crystal.svg"))
+).with_quantity(2).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/power_crystal.png"))
 
 var card_graft : Card = Card.new(
 	"嫁接",
 	"让一株植物下次收获的变异概率提高 $DQ%",
 	1,
 	Action.GRAFT
-).with_quantity(30).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/technique.svg"))
+).with_quantity(30).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/technique.png"))
 
 var card_net : Card = Card.new(
 	"捕虫网",
 	"对一只虫子造成 $DQ 点伤害，并让它下回合无法攻击",
 	1,
 	Action.NET
-).with_quantity(2).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/zing.svg"))
+).with_quantity(2).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/zing.png"))
 
 # 逐年解锁的应对工具：新压力到来的同一年，魔瓶会开始提供解法。
 var card_swarm : Card = Card.new(
@@ -597,7 +615,7 @@ var card_swarm : Card = Card.new(
 	"对所有敌人造成 $DQ 点伤害",
 	3,
 	Action.ATTACK_ALL
-).with_quantity(3).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/vampire_blast.svg"))
+).with_quantity(3).with_cat(CAT_ATK).with_icon(preload("res://cards/icons/vampire_blast.png"))
 
 # 修补卡与瓶塞都已在 v1.8 删除：魔瓶 3 滴血不可逆、无缓兵之计。
 # HEAL_BOTTLE 枚举保留占位，避免后面的动作序号漂移。
@@ -607,7 +625,7 @@ var card_thorns_armor : Card = Card.new(
 	"为一株植物施加 2 点护盾，被虫咬时反伤 2 点",
 	2,
 	Action.THORNS
-).with_quantity(2).with_drain(2).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/thorns.svg"))
+).with_quantity(2).with_drain(2).with_cat(CAT_DEF).with_icon(preload("res://cards/icons/thorns.png"))
 
 # 虫子死亡奖励：0 费，让一株植物立刻成熟。
 var card_mature : Card = Card.new(
@@ -615,7 +633,7 @@ var card_mature : Card = Card.new(
 	"让一株植物立刻成熟，结束回合时收获。",
 	0,
 	Action.MATURE
-).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/power_crystal.svg")).as_transient()
+).with_cat(CAT_SEED).with_icon(preload("res://cards/icons/power_crystal.png")).as_transient()
 
 # 水晶球取水：0 费，打出时从储水里扣 1 点。
 var card_orb_water : Card = Card.new(
@@ -623,7 +641,17 @@ var card_orb_water : Card = Card.new(
 	"从水晶球取出 1 点水，浇给一株植物。",
 	0,
 	Action.WATER
-).shape(Water.W1x1).with_quantity(1).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_drop.svg")).from_crystal_orb()
+).shape(Water.W1x1).with_quantity(1).with_cat(CAT_WATER).with_icon(preload("res://cards/icons/water_drop.png")).from_crystal_orb()
+
+# 只出现在高级/稀有池里的道具。它们是魔瓶的一次性馈赠：
+# 打出或弃掉后直接消失，不洗回牌库——牌库里循环的只有基础/中级道具。
+# 种子不在此列，种子要留在牌库里反复种。
+const HIGH_TIER_ITEM_IDS = [
+	"water_rain", "tsunami", "overflow", "magic_shield",
+	"vampire_blast", "sacrifice", "power_crystal",
+	"trapper", "queen_sting", "energy_geyser", "advanced_graft",
+	"irrigation"
+]
 
 # 卡牌 ID → 卡牌实例。魔瓶池、基础抽卡、调试都通过这里取牌。
 var card_registry = {}
@@ -640,6 +668,7 @@ func build_card_registry():
 		"water_rain": card_water5,
 		"tsunami": card_drain7_dmgall5,
 		"overflow": card_drain3_dmgall1,
+		"irrigation": card_irrigation,
 		"water_dagger": card_drain1_dmg3,
 		"shield": card_small_defend,
 		"tough_shield": card_3def_1,
@@ -667,6 +696,7 @@ func build_card_registry():
 		"queen_sting": card_queen_sting,
 		"hasten": card_hasten,
 		"graft": card_graft,
+		"advanced_graft": card_advanced_graft,
 		"net": card_net,
 		"swarm": card_swarm,
 		"thorns_armor": card_thorns_armor,
@@ -691,6 +721,10 @@ func build_card_registry():
 	}
 	for key in card_registry.keys():
 		card_registry[key].id = key
+	# 高级道具用完即散，不进入牌库循环。
+	for key in HIGH_TIER_ITEM_IDS:
+		if card_registry.has(key):
+			card_registry[key].transient = true
 	apply_special_icons()
 
 
@@ -1370,7 +1404,7 @@ func draw_card():
 	if not draw_pile.empty():
 		return draw_pile.pop_front()
 		
-	# 弃牌堆里是魔瓶给的高级牌，先洗回来
+	# 弃牌堆里是打出去过的牌，先洗回来
 	if not discard_pile.empty():
 		shuffle_cards()
 		return draw_pile.pop_front()

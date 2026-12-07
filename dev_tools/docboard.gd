@@ -58,7 +58,7 @@ func _idle(_delta):
 		stage = 2
 		return
 	if stage == 2 and t >= 2600:
-		_save("D:/Godot/doc_board.png")
+		_save("D:/GameTool/Godot/doc_board.png")
 		stage = 3
 		return
 	if stage == 3 and t >= 3200:

@@ -2,7 +2,7 @@ extends SceneTree
 
 # 开发工具：存档往返冒烟测试（写入→伪重启→读回→瓶碎语义）。
 # 用独立 user 目录跑，不碰真实存档：
-#   D:/Godot/Godot_v3.5.3-stable_win64.exe --path <project> --user-dir savetest_run --script res://dev_tools/savetest.gd
+#   D:/GameTool/Godot/Godot_v3.5.3-stable_win64.exe --path <project> --user-dir savetest_run --script res://dev_tools/savetest.gd
 
 var frames = 0
 var started = false

@@ -6,7 +6,7 @@ extends SceneTree
 # 检查卡牌注册表、收获二选一、自动转化、魔瓶抽取、图鉴与年终总结。
 # 注意：--script 的解析早于 autoload 注册，所以这里全部用节点变量访问。
 
-const OUT_DIR = "D:/Godot/"
+const OUT_DIR = "D:/GameTool/Godot/"
 
 var game = null
 var started = false

@@ -72,7 +72,7 @@ func _idle(_delta):
 	if stage == 3 and t >= 1300:
 		stage = 4
 		_check(scroll.scroll_vertical > 0, "vertical scroll moves")
-		_save("D:/Godot/bestiary_scroll.png")
+		_save("D:/GameTool/Godot/bestiary_scroll.png")
 		ui.close()
 		if problems.empty():
 			print("BESTIARY CHECK OK")

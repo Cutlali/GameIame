@@ -4,9 +4,9 @@ extends SceneTree
 # 直接调用 GS.deal_new_hand()（与真实结束回合时的调用点一致）。
 # 用法：
 #   Godot --path <project> --script res://dev_tools/seasontest.gd
-# 输出：D:/Godot/m2_spring_r6.png、m2_summer_r1.png，并在控制台打印状态。
+# 输出：D:/GameTool/Godot/m2_spring_r6.png、m2_summer_r1.png，并在控制台打印状态。
 
-const OUT_DIR = "D:/Godot/"
+const OUT_DIR = "D:/GameTool/Godot/"
 const CAM_POS = Vector2(0, -480)
 const CAM_ZOOM = 1.3
 

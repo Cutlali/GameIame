@@ -5,7 +5,7 @@ extends SceneTree
 #   Godot --path <project> --script res://dev_tools/feedbackcheck.gd
 # 检查新增音效节点、变异音效触发、收获图片显示、年终音效触发。
 
-const OUT_DIR = "D:/Godot/"
+const OUT_DIR = "D:/GameTool/Godot/"
 
 var game = null
 var started = false

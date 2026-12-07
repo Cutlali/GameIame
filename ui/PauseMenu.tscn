@@ -1,9 +1,37 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://ui/VolumeBars.tscn" type="PackedScene" id=1]
 [ext_resource path="res://ui/PauseMenu.gd" type="Script" id=2]
-[ext_resource path="res://ui/MainUITheme.tres" type="Theme" id=3]
-[ext_resource path="res://ui/MenuTheme.tres" type="Theme" id=4]
+[ext_resource path="res://ui/MenuTheme.tres" type="Theme" id=3]
+[ext_resource path="res://fonts/SimHei.ttf" type="DynamicFontData" id=4]
+
+[sub_resource type="StyleBoxFlat" id=10]
+bg_color = Color( 0.965, 0.918, 0.815, 0.985 )
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color( 0.56, 0.38, 0.22, 0.95 )
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color( 0.05, 0.035, 0.02, 0.32 )
+shadow_size = 16
+
+[sub_resource type="DynamicFont" id=11]
+size = 30
+outline_size = 4
+outline_color = Color( 0.55, 0.38, 0.22, 0.22 )
+font_data = ExtResource( 4 )
+
+[sub_resource type="DynamicFont" id=12]
+size = 12
+font_data = ExtResource( 4 )
+
+[sub_resource type="DynamicFont" id=13]
+size = 13
+font_data = ExtResource( 4 )
 
 [node name="PauseMenu" type="CanvasLayer"]
 pause_mode = 2
@@ -13,73 +41,78 @@ script = ExtResource( 2 )
 [node name="ColorRect" type="ColorRect" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme = ExtResource( 3 )
-color = Color( 0, 0, 0, 0.858824 )
+color = Color( 0.055, 0.043, 0.032, 0.72 )
 
-[node name="ResumeButton" type="Button" parent="ColorRect"]
+[node name="Panel" type="Panel" parent="ColorRect"]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -107.5
-margin_top = -21.0
-margin_right = 107.5
-margin_bottom = 21.0
+margin_left = -300.0
+margin_top = -272.0
+margin_right = 300.0
+margin_bottom = 272.0
+theme = ExtResource( 3 )
+custom_styles/panel = SubResource( 10 )
+
+[node name="Margin" type="MarginContainer" parent="ColorRect/Panel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_constants/margin_left = 44
+custom_constants/margin_top = 28
+custom_constants/margin_right = 44
+custom_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="ColorRect/Panel/Margin"]
+margin_left = 44.0
+margin_top = 28.0
+margin_right = 556.0
+margin_bottom = 520.0
+custom_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="ColorRect/Panel/Margin/VBox"]
+custom_colors/font_color = Color( 0.3, 0.19, 0.12, 1 )
+custom_fonts/font = SubResource( 11 )
+text = "已暂停"
+align = 1
+
+[node name="Subtitle" type="Label" parent="ColorRect/Panel/Margin/VBox"]
+custom_colors/font_color = Color( 0.45, 0.3, 0.18, 0.62 )
+custom_fonts/font = SubResource( 12 )
+text = "M I R A C L E   S E E D"
+align = 1
+
+[node name="Separator1" type="HSeparator" parent="ColorRect/Panel/Margin/VBox"]
+
+[node name="VolumeBars" parent="ColorRect/Panel/Margin/VBox" instance=ExtResource( 1 )]
+rect_min_size = Vector2( 347, 152 )
+size_flags_horizontal = 4
+theme = ExtResource( 3 )
+
+[node name="Separator2" type="HSeparator" parent="ColorRect/Panel/Margin/VBox"]
+
+[node name="ResumeButton" type="Button" parent="ColorRect/Panel/Margin/VBox"]
+rect_min_size = Vector2( 0, 54 )
+size_flags_horizontal = 3
 text = "继续游戏"
 
-[node name="GuideButton" type="Button" parent="ColorRect"]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-margin_left = -107.5
-margin_top = 36.0
-margin_right = 107.5
-margin_bottom = 78.0
-theme = ExtResource( 4 )
+[node name="GuideButton" type="Button" parent="ColorRect/Panel/Margin/VBox"]
+rect_min_size = Vector2( 0, 54 )
+size_flags_horizontal = 3
 text = "翻阅瓶中手记"
 
-[node name="QuitButton" type="Button" parent="ColorRect"]
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-margin_left = -107.5
-margin_top = -58.0
-margin_right = 107.5
-margin_bottom = -16.0
+[node name="QuitButton" type="Button" parent="ColorRect/Panel/Margin/VBox"]
+rect_min_size = Vector2( 0, 54 )
+size_flags_horizontal = 3
 text = "返回主菜单"
 
-[node name="VolumeBars" parent="ColorRect" instance=ExtResource( 1 )]
-anchor_top = 0.5
-anchor_bottom = 0.5
-margin_left = 38.0
-margin_top = 23.0
-margin_right = 385.0
-margin_bottom = 185.0
-
-[node name="Label" type="Label" parent="ColorRect"]
-anchor_left = 0.5
-anchor_right = 0.5
-margin_left = -41.0
-margin_top = 24.0
-margin_right = 41.0
-margin_bottom = 50.0
-text = "已暂停"
-
-[node name="Hint" type="Label" parent="ColorRect"]
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-margin_left = -160.0
-margin_top = -140.0
-margin_right = 160.0
-margin_bottom = -116.0
-custom_colors/font_color = Color( 0.88, 0.84, 0.74, 0.72 )
+[node name="Hint" type="Label" parent="ColorRect/Panel/Margin/VBox"]
+custom_colors/font_color = Color( 0.4, 0.28, 0.18, 0.6 )
+custom_fonts/font = SubResource( 13 )
 text = "P / ESC 继续游戏"
 align = 1
 
-[connection signal="pressed" from="ColorRect/ResumeButton" to="." method="_on_ResumeButton_pressed"]
-[connection signal="pressed" from="ColorRect/GuideButton" to="." method="_on_GuideButton_pressed"]
-[connection signal="pressed" from="ColorRect/QuitButton" to="." method="_on_QuitButton_pressed"]
+[connection signal="pressed" from="ColorRect/Panel/Margin/VBox/ResumeButton" to="." method="_on_ResumeButton_pressed"]
+[connection signal="pressed" from="ColorRect/Panel/Margin/VBox/GuideButton" to="." method="_on_GuideButton_pressed"]
+[connection signal="pressed" from="ColorRect/Panel/Margin/VBox/QuitButton" to="." method="_on_QuitButton_pressed"]

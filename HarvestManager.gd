@@ -264,10 +264,8 @@ func handle_harvest(plant):
 		RunStats.variants_found += 1
 		Flags.unlock_guide("guide_variant_seen", 5, "变异的植物")
 
-	var species = GameData.species(entry["species_id"])
-	var pool = "basic"
-	if species != null:
-		pool = species["pool"]
+	# 池子看种子卡费用：1 费基础、2 费中级、3 费及以上高级；变异一律高级。
+	var pool = GameData.bottle_pool_for(entry["species_id"], entry["is_variant"])
 
 	var perk_note = _apply_harvest_perks(plant, entry, pool)
 

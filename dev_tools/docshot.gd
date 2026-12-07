@@ -33,7 +33,7 @@ func _idle(_delta):
 		stage = 1
 		return
 	if stage == 1 and t >= 1100:
-		_save("D:/Godot/doc_menu.png")
+		_save("D:/GameTool/Godot/doc_menu.png")
 		menu.queue_free()
 		intro = load("res://Intro.tscn").instance()
 		get_root().add_child(intro)
@@ -45,7 +45,7 @@ func _idle(_delta):
 		stage = 3
 		return
 	if stage == 3 and t >= 2600:
-		_save("D:/Godot/doc_intro.png")
+		_save("D:/GameTool/Godot/doc_intro.png")
 		intro.queue_free()
 		get_root().get_node("Flags").guide_pest_seen = true
 		guide = load("res://ui/GuideBook.tscn").instance()
@@ -55,7 +55,7 @@ func _idle(_delta):
 		stage = 4
 		return
 	if stage == 4 and t >= 3400:
-		_save("D:/Godot/doc_guide.png")
+		_save("D:/GameTool/Godot/doc_guide.png")
 		guide.queue_free()
 		get_root().get_node("Flags").skip_tutorial = true
 		game = load("res://Game.tscn").instance()
@@ -63,7 +63,7 @@ func _idle(_delta):
 		stage = 5
 		return
 	if stage == 5 and t >= 5200:
-		_save("D:/Godot/doc_game.png")
+		_save("D:/GameTool/Godot/doc_game.png")
 		stage = 6
 		return
 	if stage == 6 and t >= 6000:

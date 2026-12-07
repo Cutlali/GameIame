@@ -23,7 +23,7 @@ func _idle(_delta):
 		0:
 			stage = 1
 			start_ms = OS.get_ticks_msec() + 200
-			_shot("D:/Godot/mainmenu.png")
+			_shot("D:/GameTool/Godot/mainmenu.png")
 		1:
 			# 注入"有存档"的显示状态（--script 下 SaveGame 默认 disabled）。
 			# 用 get_node 取，裸标识符会在 boot 前触发循环编译。
@@ -39,7 +39,7 @@ func _idle(_delta):
 		2:
 			stage = 3
 			start_ms = OS.get_ticks_msec() + 200
-			_shot("D:/Godot/mainmenu_save.png")
+			_shot("D:/GameTool/Godot/mainmenu_save.png")
 		3:
 			print("saved mainmenu.png + mainmenu_save.png")
 			quit()

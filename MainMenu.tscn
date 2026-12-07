@@ -1,13 +1,29 @@
-[gd_scene load_steps=16 format=2]
+[gd_scene load_steps=17 format=2]
 
 [ext_resource path="res://ui/VolumeBars.tscn" type="PackedScene" id=1]
 [ext_resource path="res://ui/MainMenu.gd" type="Script" id=2]
 [ext_resource path="res://ui/MenuTheme.tres" type="Theme" id=3]
 [ext_resource path="res://ButtonSFX.gd" type="Script" id=4]
-[ext_resource path="res://ui/menu/menu_bg.png" type="Texture" id=6]
+[ext_resource path="res://ui/menu/menu_bg_v2.jpg" type="Texture" id=6]
 [ext_resource path="res://ui/menu/menu_vignette.png" type="Texture" id=7]
 [ext_resource path="res://ui/sprout/play_icon_2x.png" type="Texture" id=8]
 [ext_resource path="res://fonts/SimHei.ttf" type="DynamicFontData" id=9]
+[ext_resource path="res://ui/MenuAtmosphere.gd" type="Script" id=10]
+
+[sub_resource type="DynamicFont" id=5]
+font_data = ExtResource( 9 )
+
+[sub_resource type="DynamicFont" id=4]
+size = 32
+font_data = ExtResource( 9 )
+
+[sub_resource type="DynamicFont" id=6]
+size = 14
+font_data = ExtResource( 9 )
+
+[sub_resource type="DynamicFont" id=7]
+size = 12
+font_data = ExtResource( 9 )
 
 [sub_resource type="DynamicFont" id=2]
 size = 18
@@ -26,21 +42,6 @@ font_data = ExtResource( 9 )
 color = Color( 0.87, 0.7, 0.44, 0.7 )
 thickness = 2
 
-[sub_resource type="DynamicFont" id=5]
-font_data = ExtResource( 9 )
-
-[sub_resource type="DynamicFont" id=4]
-size = 32
-font_data = ExtResource( 9 )
-
-[sub_resource type="DynamicFont" id=6]
-size = 14
-font_data = ExtResource( 9 )
-
-[sub_resource type="DynamicFont" id=7]
-size = 12
-font_data = ExtResource( 9 )
-
 [node name="MainMenu" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -54,6 +55,12 @@ mouse_filter = 2
 texture = ExtResource( 6 )
 expand = true
 stretch_mode = 7
+
+[node name="Atmosphere" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource( 10 )
 
 [node name="Vignette" type="TextureRect" parent="."]
 anchor_right = 1.0
@@ -69,34 +76,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 margin_left = -520.0
 margin_right = -56.0
-
-[node name="Subtitle" type="Label" parent="Content"]
-margin_left = -130.0
-margin_top = 29.0
-margin_right = 334.0
-margin_bottom = 61.0
-custom_colors/font_color = Color( 0.95, 0.8, 0.5, 1 )
-custom_fonts/font = SubResource( 2 )
-text = "M I R A C L E   S E E D"
-
-[node name="Title" type="Label" parent="Content"]
-margin_left = -143.0
-margin_top = 62.0
-margin_right = 323.0
-margin_bottom = 168.0
-custom_colors/font_color = Color( 0.99, 0.94, 0.82, 1 )
-custom_colors/font_color_shadow = Color( 0.1, 0.06, 0.04, 0.7 )
-custom_constants/shadow_offset_x = 2
-custom_constants/shadow_offset_y = 4
-custom_fonts/font = SubResource( 1 )
-text = "奇迹之种"
-
-[node name="Ornament" type="HSeparator" parent="Content"]
-margin_left = -135.0
-margin_top = 132.0
-margin_right = 124.0
-margin_bottom = 151.0
-custom_styles/separator = SubResource( 8 )
 
 [node name="Panel" type="Panel" parent="Content"]
 margin_top = 200.0
@@ -286,6 +265,44 @@ custom_colors/font_color = Color( 0.93, 0.85, 0.68, 0.5 )
 custom_fonts/font = SubResource( 7 )
 text = "UI INSPIRED BY SPROUT LANDS"
 align = 2
+
+[node name="Subtitle" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -233.0
+margin_top = 29.0
+margin_right = 233.0
+margin_bottom = 61.0
+custom_colors/font_color = Color( 0.95, 0.8, 0.5, 1 )
+custom_fonts/font = SubResource( 2 )
+text = "M I R A C L E   S E E D"
+align = 1
+
+[node name="Title" type="Label" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -233.0
+margin_top = 62.0
+margin_right = 233.0
+margin_bottom = 168.0
+custom_colors/font_color = Color( 0.99, 0.94, 0.82, 1 )
+custom_colors/font_color_shadow = Color( 0.1, 0.06, 0.04, 0.7 )
+custom_constants/shadow_offset_x = 2
+custom_constants/shadow_offset_y = 4
+custom_fonts/font = SubResource( 1 )
+text = "奇迹之种"
+align = 1
+
+[node name="Ornament" type="HSeparator" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -130.0
+margin_top = 132.0
+margin_right = 130.0
+margin_bottom = 151.0
+custom_styles/separator = SubResource( 8 )
 
 [connection signal="pressed" from="Content/Panel/Margin/VBox/ContinueButton" to="." method="_on_ContinueButton_pressed"]
 [connection signal="pressed" from="Content/Panel/Margin/VBox/StartButton" to="." method="_on_StartButton_pressed"]

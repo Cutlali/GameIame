@@ -125,7 +125,7 @@ func _build_hud():
 	add_child(_hud_layer)
 
 	_hud_panel = ColorRect.new()
-	_hud_panel.color = Color(0, 0, 0, 0.45)
+	_hud_panel.color = Color(0.30, 0.19, 0.11, 0.55)
 	_hud_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud_panel.rect_position = Vector2(12, 10)
 	_hud_panel.rect_size = Vector2(236, 36)
@@ -138,7 +138,7 @@ func _build_hud():
 	font.font_data = load("res://fonts/SimHei.ttf")
 	font.size = 19
 	_hud_label.add_font_override("font", font)
-	_hud_label.add_color_override("font_color", Color(1, 1, 1, 1))
+	_hud_label.add_color_override("font_color", Color(1.0, 0.96, 0.87, 1.0))
 	_hud_layer.add_child(_hud_label)
 
 

@@ -16,7 +16,7 @@ func _init():
 func _save(name):
 	var img = get_root().get_texture().get_data()
 	img.flip_y()
-	img.save_png("D:/Godot/" + name + ".png")
+	img.save_png("D:/GameTool/Godot/" + name + ".png")
 	print("saved " + name + ".png")
 
 

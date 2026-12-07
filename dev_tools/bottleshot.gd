@@ -28,17 +28,17 @@ func _idle(_delta):
 		stage = 1
 		return
 	if stage == 1 and t >= 700:
-		_save("D:/Godot/bottlebreak_1.png")
+		_save("D:/GameTool/Godot/bottlebreak_1.png")
 		cut.call("_on_click")
 		stage = 2
 		return
 	if stage == 2 and t >= 1400:
-		_save("D:/Godot/bottlebreak_2.png")
+		_save("D:/GameTool/Godot/bottlebreak_2.png")
 		cut.call("_on_click")
 		stage = 3
 		return
 	if stage == 3 and t >= 2100:
-		_save("D:/Godot/bottlebreak_3.png")
+		_save("D:/GameTool/Godot/bottlebreak_3.png")
 		var flags = get_root().get_node("Flags")
 		flags.reset_guide_unlocks()
 		flags.unlock_guide("guide_bottle_shattered", 9, "碎裂之后")
@@ -52,7 +52,7 @@ func _idle(_delta):
 		stage = 5
 		return
 	if stage == 5 and t >= 3000:
-		_save("D:/Godot/bottlebreak_guide.png")
+		_save("D:/GameTool/Godot/bottlebreak_guide.png")
 		print("BOTTLE SHOT DONE")
 		cut.queue_free()
 		guide.queue_free()

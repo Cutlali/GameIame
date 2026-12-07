@@ -64,6 +64,8 @@ func play_self():
 		GS.cursor.new_plant(associated_card)
 	if associated_card.action == GS.Action.WATER:
 		GS.cursor.water(associated_card)
+	if associated_card.action == GS.Action.WATER_ALL:
+		GS.cursor.water_all(associated_card)
 	if associated_card.action == GS.Action.ATTACK:
 		GS.cursor.attack(associated_card)
 	if associated_card.action == GS.Action.DEFEND:

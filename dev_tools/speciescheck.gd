@@ -145,11 +145,35 @@ func _check_cards():
 	if gs.card_sacrifice.quantity != 5:
 		_fail("sacrifice quantity %d != 5" % gs.card_sacrifice.quantity)
 
+	# 这一轮手感调整后的费用/数值。
+	if gs.card_add2.cost != 1:
+		_fail("technique cost %d != 1" % gs.card_add2.cost)
+	if gs.card_sacrif1_1enem.cost != 2:
+		_fail("blood dagger cost %d != 2" % gs.card_sacrif1_1enem.cost)
+	if gs.card_heal_attack_all.cost != 3:
+		_fail("vampire blast cost %d != 3" % gs.card_heal_attack_all.cost)
+	if gs.card_small_defend.cost != 0:
+		_fail("shield cost %d != 0" % gs.card_small_defend.cost)
+	if gs.card_drain3_dmgall1.quantity != 3 \
+			or gs.card_drain3_dmgall1.drain != 3 \
+			or gs.card_drain3_dmgall1.action != gs.Action.DRAIN_WATER_DMG_ALL:
+		_fail("overflow should drain 3 water and deal 3 damage to all enemies")
+	var ag = gs.card_advanced_graft
+	if ag == null:
+		_fail("advanced graft missing")
+	elif ag.cost != 3 or ag.quantity != 100 or ag.action != gs.Action.GRAFT:
+		_fail("advanced graft should be 3 cost / 100%")
+	var irr = gs.card_irrigation
+	if irr == null:
+		_fail("irrigation missing")
+	elif irr.cost != 5 or irr.quantity != 2 or irr.action != gs.Action.WATER_ALL:
+		_fail("irrigation should be 5 cost / +2 water to all plants")
+
 	# 单体攻击第二轮整体加强，数值要钉住。
 	var atk = [
 		["card_free_atk", 2], ["card_small_attack", 3], ["card_dmg2", 4],
 		["card_net", 2], ["card_sacrif1_1enem", 6], ["card_sacrif2_2enem", 6],
-		["card_trapper", 6], ["card_queen_sting", 14]
+		["card_trapper", 7], ["card_queen_sting", 14]
 	]
 	for a in atk:
 		if gs.get(a[0]).quantity != a[1]:
@@ -326,6 +350,51 @@ func _check_pools():
 		for e in gamedata.BOTTLE_POOLS[pool_id]:
 			if gs.card_by_id(e["id"]) == null:
 				_fail("pool %s references unknown card %s" % [pool_id, e["id"]])
+
+	# 高级道具只从魔瓶来，打出即散，不进入牌库循环；常规抽卡池里也不能有它们。
+	for id in gs.HIGH_TIER_ITEM_IDS:
+		var hi = gs.card_by_id(String(id))
+		if hi != null and not hi.transient:
+			_fail("high item %s should be one-shot" % String(id))
+	for e in gamedata.BASIC_POOL:
+		if gs.HIGH_TIER_ITEM_IDS.has(String(e["id"])):
+			_fail("basic draw pool contains high item " + String(e["id"]))
+	for e in gamedata.SEED_CARDS:
+		var sc = gs.card_by_id(String(e["id"]))
+		if sc != null and sc.transient:
+			_fail("seed %s should stay in deck" % String(e["id"]))
+
+	# 灌溉只应在高级池里出现。
+	var irr_in_high = false
+	for e in gamedata.BOTTLE_POOLS["high"]:
+		if String(e["id"]) == "irrigation":
+			irr_in_high = true
+	if not irr_in_high:
+		_fail("high pool missing irrigation")
+	for pool_id in gamedata.BOTTLE_POOLS:
+		if pool_id == "high":
+			continue
+		for e in gamedata.BOTTLE_POOLS[pool_id]:
+			if String(e["id"]) == "irrigation":
+				_fail("irrigation leaked into %s pool" % pool_id)
+
+	# 池子按种子卡费用分档：1 费基础、2 费中级、3 费及以上高级；变异一律高级。
+	for e in gamedata.SEED_CARDS:
+		var cid = String(e["id"])
+		var sid = gamedata.species_of_seed_card(cid)
+		var c = gs.card_by_id(cid)
+		if c == null or sid == "":
+			continue
+		var expect = "basic"
+		if c.cost >= 3:
+			expect = "high"
+		elif c.cost == 2:
+			expect = "medium"
+		var got = gamedata.bottle_pool_for(sid, false)
+		if got != expect:
+			_fail("pool for %s (cost %d) = %s, expected %s" % [cid, c.cost, got, expect])
+		if gamedata.bottle_pool_for(sid, true) != "high":
+			_fail("variant pool for %s should be high" % cid)
 	for e in gamedata.BASIC_POOL:
 		if gs.card_by_id(e["id"]) == null:
 			_fail("basic pool references unknown card " + e["id"])

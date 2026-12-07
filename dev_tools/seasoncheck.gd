@@ -3,9 +3,9 @@ extends SceneTree
 # 开发工具：验证正式四季素材（走 SeasonManager 真实换图流程）。
 # 用法：
 #   Godot --path <project> --script res://dev_tools/seasoncheck.gd
-# 输出：D:/Godot/final_<season>_trees.png / final_<season>_board.png
+# 输出：D:/GameTool/Godot/final_<season>_trees.png / final_<season>_board.png
 
-const OUT_DIR = "D:/Godot/"
+const OUT_DIR = "D:/GameTool/Godot/"
 const SEASONS = ["spring", "summer", "autumn", "winter"]
 const TREE_CAM_POS = Vector2(-1000, -1050)
 const TREE_CAM_ZOOM = 0.8

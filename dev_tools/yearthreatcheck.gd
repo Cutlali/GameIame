@@ -74,42 +74,35 @@ func _check_cards():
 
 
 func _check_year_gate():
+	# 道具不再有年份门槛，任何年份都能抽到；只有种子按季节解锁。
+	for e in game_data.BASIC_POOL:
+		var c = gs.card_by_id(String(e["id"]))
+		if c != null and c.action != gs.Action.PLANT \
+				and (e.has("min_year") or e.has("min_season")):
+			failures.append("item gated in basic pool: " + String(e["id"]))
+	for pool_id in game_data.BOTTLE_POOLS.keys():
+		for e in game_data.BOTTLE_POOLS[pool_id]:
+			var c = gs.card_by_id(String(e["id"]))
+			if c != null and c.action != gs.Action.PLANT \
+					and (e.has("min_year") or e.has("min_season")):
+				failures.append("item gated in %s pool: %s" % [
+					String(pool_id), String(e["id"])])
+
+	# 第 1 年也要能抽到蜂群/反伤甲，验证门槛确实拆掉了。
 	var old_year = season.year
-
 	season.year = 1
-	for i in range(300):
+	var saw = {"swarm": false, "thorns_armor": false}
+	for i in range(800):
 		var id = game_data.roll_basic_card_id()
-		if id == "thorns_armor" or id == "swarm":
-			failures.append("year 1 basic pool leaked: " + id)
+		if saw.has(id):
+			saw[id] = true
+		if saw["swarm"] and saw["thorns_armor"]:
 			break
-	var offer = game_data.roll_offer("medium", 7)
-	for id in offer:
-		if id == "thorns_armor" or id == "swarm":
-			failures.append("year 1 medium offer leaked: " + id)
-
-	season.year = 2
-	var saw_swarm = false
-	for i in range(200):
-		if game_data.roll_basic_card_id() == "swarm":
-			saw_swarm = true
-			break
-	if not saw_swarm:
-		failures.append("swarm should appear from year 2")
-
-	season.year = 4
-	var saw_all = {"swarm": false, "thorns_armor": false}
-	for i in range(600):
-		var id = game_data.roll_basic_card_id()
-		if saw_all.has(id):
-			saw_all[id] = true
-		if saw_all["swarm"] and saw_all["thorns_armor"]:
-			break
-	for k in saw_all.keys():
-		if not saw_all[k]:
-			failures.append("year 4 basic pool missing: " + k)
-
+	for k in saw.keys():
+		if not saw[k]:
+			failures.append("year 1 basic pool missing " + k)
 	season.year = old_year
-	print("year gate: pools respect min_year")
+	print("year gate: items ungated, seeds keep season gates")
 
 
 func _check_spawn_config():

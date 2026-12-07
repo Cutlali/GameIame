@@ -5,7 +5,7 @@ extends SceneTree
 #          -> 名额2 -> 自选东侧 1×2（8 格）-> 旧接口 claim_parcel 兼容（12 格）。
 # 每次开垦：能量上限 +1；名额耗尽自动退出放置模式。
 
-const OUT_DIR = "D:/Godot/"
+const OUT_DIR = "D:/GameTool/Godot/"
 
 var game = null
 var frames = 0

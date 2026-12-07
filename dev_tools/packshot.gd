@@ -4,9 +4,9 @@ extends SceneTree
 # 只在本脚本内临时换图，不改动工程里的正式素材。
 # 用法：
 #   Godot --path <project> --script res://dev_tools/packshot.gd
-# 输出：D:/Godot/pack_spring.png、pack_summer.png、pack_autumn.png、pack_winter.png
+# 输出：D:/GameTool/Godot/pack_spring.png、pack_summer.png、pack_autumn.png、pack_winter.png
 
-const OUT_DIR = "D:/Godot/"
+const OUT_DIR = "D:/GameTool/Godot/"
 const CAM_POS = Vector2(0, -480)
 const CAM_ZOOM = 1.3
 const TREE_CAM_POS = Vector2(-1000, -1050)

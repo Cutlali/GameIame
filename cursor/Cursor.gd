@@ -107,7 +107,24 @@ func water(card):
 					watered = true
 	if watered:
 		TutorialSteps.mark_have_watered()
-				
+
+func water_all(card):
+	var watered = false
+	for plant in get_tree().get_nodes_in_group("Plant"):
+		var room = GS.PLANT_WATER_MAX - plant.water
+		var applied = card.quantity
+		if applied > room:
+			applied = max(0, room)
+		if applied <= 0:
+			continue
+		plant.set_water(plant.water + applied)
+		RunStats.water_spent += applied
+		watered = true
+	if not watered:
+		Toast.show_message("田里没有需要浇水的植物。")
+		return
+	TutorialSteps.mark_have_watered()
+		
 func attack(card):
 	var dmg = damage(card)
 	reset_damage()
@@ -447,6 +464,7 @@ func update_playable_and_display():
 		or card.action == GS.Action.DRAW_3 \
 		or card.action == GS.Action.PLUS_ENERGY \
 		or card.action == GS.Action.ATTACK_ALL \
+		or card.action == GS.Action.WATER_ALL \
 		or card.action == GS.Action.CORK:
 		var cam_zoom = GS.camera.zoom.y
 		var bottom = GS.camera.global_position.y + get_viewport().size.y * 0.5 * cam_zoom

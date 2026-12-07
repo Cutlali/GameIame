@@ -3,9 +3,9 @@ extends SceneTree
 # 开发工具：渲染同一张地图的四季截图，用于检查贴图替换是否完整。
 # 用法：
 #   Godot_v3.5.3-stable_win64.exe --path <project> --script res://dev_tools/seasonshot.gd
-# 输出：D:/Godot/m1_spring.png、m1_summer.png、m1_autumn.png、m1_winter.png
+# 输出：D:/GameTool/Godot/m1_spring.png、m1_summer.png、m1_autumn.png、m1_winter.png
 
-const OUT_DIR = "D:/Godot/"
+const OUT_DIR = "D:/GameTool/Godot/"
 const SEASONS = ["spring", "summer", "autumn", "winter"]
 const CAM_POS = Vector2(0, -480)
 const CAM_ZOOM = 1.3

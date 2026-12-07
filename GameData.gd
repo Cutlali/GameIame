@@ -392,11 +392,11 @@ const BASIC_POOL = [
 	{"id": "basic_plant", "weight": 4},
 	{"id": "wheat_seed", "weight": 3},
 	{"id": "mint_seed", "weight": 3},
-	{"id": "swarm", "weight": 2, "min_year": 2},
-	{"id": "thorns_armor", "weight": 2, "min_year": 4},
+	{"id": "swarm", "weight": 2},
+	{"id": "thorns_armor", "weight": 2},
 	{"id": "medium_plant", "weight": 2, "min_season": "summer"},
 	{"id": "cotton_seed", "weight": 2, "min_season": "summer"},
-	{"id": "energy_spring", "weight": 2, "min_year": 2},
+	{"id": "energy_spring", "weight": 2},
 	{"id": "high_plant", "weight": 2, "min_season": "autumn"},
 	{"id": "rice_seed", "weight": 2, "min_season": "autumn"},
 	{"id": "wintersweet_seed", "weight": 2, "min_season": "winter"},
@@ -453,6 +453,30 @@ func species_of_seed_card(card_id):
 	return String(SEED_SPECIES.get(String(card_id), ""))
 
 
+# 魔瓶池按种子卡费用分档，而不是看物种等级：
+#   3 费及以上 → 高级池，2 费 → 中级池，1 费 → 基础池。
+# 变异植物不看费用，一律进高级池——变种本身就是稀罕物，
+# 也顺便让捕兽夹、蜂王之刺这些高级道具在中期就能摸到。
+func bottle_pool_for(sid, is_variant = false):
+	if is_variant:
+		return "high"
+	for cid in SEED_SPECIES:
+		if String(SEED_SPECIES[cid]) != String(sid):
+			continue
+		var gs = get_node_or_null("/root/GS")
+		if gs == null:
+			return "basic"
+		var c = gs.card_by_id(String(cid))
+		if c == null:
+			return "basic"
+		if c.cost >= 3:
+			return "high"
+		if c.cost == 2:
+			return "medium"
+		return "basic"
+	return "basic"
+
+
 # 图鉴里已经拥有该物种（基础条目或任一变种）就算拥有，抽卡时不再优先。
 func species_owned(sid):
 	if sid == "":
@@ -462,8 +486,9 @@ func species_owned(sid):
 
 
 # 魔瓶卡池：收获某种植物后充能对应的池。
-# 规则：每个池只放本阶及更低阶的种子，再加各阶道具；
-# 上一阶的种子只靠更高阶的收获来带出，避免低阶池直接开出顶级种子。
+# 池子由种子卡费用决定（见 bottle_pool_for）：1 费基础、2 费中级、3 费及以上高级，
+# 变异植物一律高级。每个池只放本阶及更低阶的种子，再加各阶道具。
+# rare 现在不再由收获触发，只保留给旧存档里已有的稀有池蓄能。
 # 种子权重合计约占各池 32%~50%，收获后至少三成就有概率摸到新种子。
 const BOTTLE_POOLS = {
 	"basic": [
@@ -487,8 +512,8 @@ const BOTTLE_POOLS = {
 		{"id": "medium_plant", "weight": 2, "min_season": "summer"},
 		{"id": "cotton_seed", "weight": 2, "min_season": "summer"},
 		{"id": "flax_seed", "weight": 2, "min_year": 2, "min_season": "spring"},
-		{"id": "energy_spring", "weight": 1, "min_year": 2},
-		{"id": "swarm", "weight": 2, "min_year": 2},
+		{"id": "energy_spring", "weight": 1},
+		{"id": "swarm", "weight": 2},
 		{"id": "soybean_seed", "weight": 2, "min_year": 2, "min_season": "spring"}
 	],
 	"medium": [
@@ -511,8 +536,8 @@ const BOTTLE_POOLS = {
 		{"id": "graft", "weight": 2},
 		{"id": "net", "weight": 2},
 		{"id": "energy_spring", "weight": 2},
-		{"id": "swarm", "weight": 2, "min_year": 2},
-		{"id": "thorns_armor", "weight": 2, "min_year": 4}
+		{"id": "swarm", "weight": 2},
+		{"id": "thorns_armor", "weight": 2}
 	],
 	"high": [
 		{"id": "high_plant", "weight": 4},
@@ -524,17 +549,23 @@ const BOTTLE_POOLS = {
 		{"id": "cotton_seed", "weight": 2, "min_season": "summer"},
 		{"id": "flax_seed", "weight": 2, "min_year": 2, "min_season": "spring"},
 		{"id": "soybean_seed", "weight": 2, "min_year": 2, "min_season": "spring"},
+		{"id": "win_plant", "weight": 3, "min_season": "winter"},
+		{"id": "sugarcane_seed", "weight": 2, "min_season": "winter"},
+		{"id": "saffron_seed", "weight": 2, "min_season": "winter"},
 		{"id": "water_rain", "weight": 3},
 		{"id": "tsunami", "weight": 3},
 		{"id": "overflow", "weight": 3},
+		{"id": "irrigation", "weight": 2},
 		{"id": "magic_shield", "weight": 2},
 		{"id": "vampire_blast", "weight": 2},
 		{"id": "sacrifice", "weight": 2},
 		{"id": "power_crystal", "weight": 2},
 		{"id": "trapper", "weight": 3},
+		{"id": "queen_sting", "weight": 2},
+		{"id": "advanced_graft", "weight": 2},
 		{"id": "energy_geyser", "weight": 2},
-		{"id": "swarm", "weight": 2, "min_year": 2},
-		{"id": "thorns_armor", "weight": 3, "min_year": 4}
+		{"id": "swarm", "weight": 2},
+		{"id": "thorns_armor", "weight": 3}
 	],
 	"rare": [
 		{"id": "win_plant", "weight": 4},
@@ -556,7 +587,7 @@ const BOTTLE_POOLS = {
 		{"id": "water_rain", "weight": 2},
 		{"id": "queen_sting", "weight": 3},
 		{"id": "energy_geyser", "weight": 2},
-		{"id": "thorns_armor", "weight": 2, "min_year": 4}
+		{"id": "thorns_armor", "weight": 2}
 	]
 }
 

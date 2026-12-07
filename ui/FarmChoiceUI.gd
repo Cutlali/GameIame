@@ -22,17 +22,19 @@ func _build_ui():
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
 
-	# 按钮放在"整理手牌"左侧同一高度带，避开手牌扇形区。
+	# 放在"结束回合"按钮正上方，右边缘与它对齐同一列。
+	# 结束回合锚在父级右下：左 -152、右 -14、上 -105、下 -12；
+	# 这里沿用同样的左右边距（同宽同列），底边比它高 10px。
 	_farm_button = Button.new()
 	_farm_button.text = "开垦农田"
 	_farm_button.anchor_left = 1.0
 	_farm_button.anchor_top = 1.0
 	_farm_button.anchor_right = 1.0
 	_farm_button.anchor_bottom = 1.0
-	_farm_button.margin_left = -326.0
-	_farm_button.margin_top = -152.0
-	_farm_button.margin_right = -186.0
-	_farm_button.margin_bottom = -114.0
+	_farm_button.margin_left = -152.0
+	_farm_button.margin_top = -153.0
+	_farm_button.margin_right = -14.0
+	_farm_button.margin_bottom = -115.0
 	var font = DynamicFont.new()
 	font.font_data = load("res://fonts/SimHei.ttf")
 	font.size = 15
@@ -40,6 +42,8 @@ func _build_ui():
 	_farm_button.focus_mode = Control.FOCUS_NONE
 	_farm_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_farm_button.connect("pressed", self, "_on_start_pressed")
+	_farm_button.connect("mouse_entered", SFX.button_hover, "play_sfx")
+	_apply_warm_style(_farm_button)
 	_farm_button.visible = false
 	_root.add_child(_farm_button)
 
@@ -62,6 +66,63 @@ func _build_ui():
 	_hint.add_color_override("font_color", Color(0.92, 0.98, 0.90))
 	_hint.visible = false
 	_root.add_child(_hint)
+
+
+# 与“结束回合”同一张羊皮纸：奶杏底 + 深棕描边 + 内圈细线，
+# 比例按 138×38 的小按钮收一档，保证两枚按钮叠放时像同一叠纸。
+func _apply_warm_style(b):
+	b.add_color_override("font_color", Color(0.28, 0.17, 0.10))
+	b.add_color_override("font_color_hover", Color(0.20, 0.12, 0.06))
+	b.add_color_override("font_color_pressed", Color(0.24, 0.14, 0.08))
+	b.add_stylebox_override("normal", _warm_box(
+		Color(0.93, 0.85, 0.69), Color(0.42, 0.28, 0.18), 2, 9, 5, Vector2(2, 2)))
+	b.add_stylebox_override("hover", _warm_box(
+		Color(0.97, 0.90, 0.76), Color(0.52, 0.34, 0.21), 2, 9, 7, Vector2(2, 3)))
+	b.add_stylebox_override("pressed", _warm_box(
+		Color(0.85, 0.74, 0.55), Color(0.40, 0.26, 0.16), 3, 9, 2, Vector2(1, 1)))
+	b.add_stylebox_override("focus", StyleBoxEmpty.new())
+	_add_inner_frame(b, 4.0, 6)
+
+
+func _add_inner_frame(b, inset, radius):
+	var inner = Panel.new()
+	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inner.set_anchors_and_margins_preset(Control.PRESET_WIDE)
+	inner.margin_left = inset
+	inner.margin_top = inset
+	inner.margin_right = -inset
+	inner.margin_bottom = -inset
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0, 0, 0, 0)
+	sb.border_color = Color(0.42, 0.28, 0.18, 0.35)
+	sb.border_width_left = 1
+	sb.border_width_right = 1
+	sb.border_width_top = 1
+	sb.border_width_bottom = 1
+	sb.corner_radius_top_left = radius
+	sb.corner_radius_top_right = radius
+	sb.corner_radius_bottom_left = radius
+	sb.corner_radius_bottom_right = radius
+	inner.add_stylebox_override("panel", sb)
+	b.add_child(inner)
+
+
+func _warm_box(bg, border, width, radius, shadow, offset):
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.border_width_left = width
+	sb.border_width_right = width
+	sb.border_width_top = width
+	sb.border_width_bottom = width
+	sb.corner_radius_top_left = radius
+	sb.corner_radius_top_right = radius
+	sb.corner_radius_bottom_left = radius
+	sb.corner_radius_bottom_right = radius
+	sb.shadow_color = Color(0.08, 0.05, 0.02, 0.35)
+	sb.shadow_size = shadow
+	sb.shadow_offset = offset
+	return sb
 
 
 func _process(_delta):

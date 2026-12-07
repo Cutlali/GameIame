@@ -214,6 +214,18 @@ func _check_net():
 	if not plant.mutated:
 		failures.append("graft did not re-roll mutation at pity 7")
 	run_stats.mutation_pity = 0
+
+	# 高级嫁接：+100% 在低变异率季节也必定生效；终局植物不受影响。
+	var plant2 = _make_plant("res://plants/plant1/Plant1.tscn", "tomato", -1)
+	plant2.add_mutation_bonus(1.0)
+	if not plant2.mutated:
+		failures.append("advanced graft did not guarantee mutation")
+
+	var final_p = _make_plant("res://plants/plant1/Plant1.tscn", "final_seed", -1)
+	final_p.is_final_plant = true
+	final_p.add_mutation_bonus(1.0)
+	if final_p.mutated:
+		failures.append("final plant should ignore graft")
 	print("net and graft checked")
 
 

@@ -5,7 +5,7 @@ extends SceneTree
 #   Godot --path <project> --script res://dev_tools/bottlehpcheck.gd
 # 检查：HUD 血量、植物死亡扣血、瓶碎过场、重开后图鉴与农田保留。
 
-const OUT_DIR = "D:/Godot/"
+const OUT_DIR = "D:/GameTool/Godot/"
 
 var game = null
 var started = false
